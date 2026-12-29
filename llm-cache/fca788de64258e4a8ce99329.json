@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "extract E-06",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 210,
+    "output_tokens": 199,
+    "ms": 47996,
+    "cached": false
+  },
+  "text": "{\n  \"email_kind\": \"brand_outreach\",\n  \"brand\": \"Chai & Co\",\n  \"contact_name\": \"Riya ji\",\n  \"sender_is_agency\": false,\n  \"product\": \"Instagram reel\",\n  \"product_category\": \"unknown\",\n  \"deliverables\": [\n    {\n      \"type\": \"instagram_reel\",\"count\": 1}\n    ],\n  \"fee_amount\": 25000,\n  \"currency\": \"INR\",\n  \"payment_type\": \"cash\",\n  \"gift_value_inr\": null,\n  \"usage_months\": null,\n  \"usage_perpetual\": false,\n  \"usage_whitelisting\": false,\n  \"asks_creator_to_pay\": false,\n  \"language\": \"hindi\"\n}"
+}

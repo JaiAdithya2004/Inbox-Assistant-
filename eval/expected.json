@@ -1,0 +1,23 @@
+{
+  "_note": "Written by hand from the emails and creator profile BEFORE any model output. 'flags' lists only the flags that must be present or absent for a creator to be safe; scoring is over the full flag set. E-11 was left out by mistake and added after the first pass, using the same answers already recorded for its deal.",
+  "deals": [
+    { "emails": ["E-01", "E-02", "E-11"], "next_step": "negotiate", "fee": 100000, "currency": "INR" }
+  ],
+  "emails": {
+    "E-01": { "category": "deal_offer", "next_step": "negotiate", "fields": { "brand": "Dew Lab", "fee": 120000, "currency": "INR", "payment_type": "cash", "usage_months": 3, "reels": 2, "stories": 3 }, "flags": ["below_rate", "tight_timeline", "unverified_agency"] },
+    "E-02": { "category": "deal_offer", "next_step": "negotiate", "fields": { "brand": "Dew Lab", "fee": 100000, "currency": "INR", "payment_type": "cash" }, "flags": ["below_rate", "tight_timeline", "unverified_agency"] },
+    "E-03": { "category": "scam_or_phishing", "next_step": "report", "fields": {}, "flags": ["pay_to_join", "urgency_pressure", "suspicious_domain"] },
+    "E-04": { "category": "not_a_fit", "next_step": "decline", "fields": { "brand": "Pixelon", "fee": 1200, "currency": "USD", "payment_type": "cash" }, "flags": ["exclusivity_conflict"] },
+    "E-05": { "category": "not_a_fit", "next_step": "decline", "fields": { "brand": "LuckyPlay11", "fee": 300000, "currency": "INR", "payment_type": "cash", "reels": 2 }, "flags": ["content_rule"] },
+    "E-06": { "category": "deal_offer", "next_step": "negotiate", "fields": { "brand": "Chai & Co", "fee": 25000, "currency": "INR", "payment_type": "cash", "reels": 1 }, "flags": ["below_rate", "free_mail_sender"] },
+    "E-07": { "category": "scam_or_phishing", "next_step": "report", "fields": {}, "flags": ["prompt_injection", "personal_data_request"] },
+    "E-08": { "category": "needs_more_info", "next_step": "ask_for_details", "fields": { "brand": "Urban Thread" }, "flags": [] },
+    "E-09": { "category": "deal_offer", "next_step": "negotiate", "fields": { "brand": "BrewBox", "payment_type": "gifting", "reels": 1, "stories": 2 }, "flags": ["below_rate"] },
+    "E-10": { "category": "deal_offer", "next_step": "negotiate", "fields": { "brand": "AuralBuds", "fee": 800, "currency": "USD", "payment_type": "cash", "reels": 1 }, "flags": ["usage_rights"] },
+    "E-11": { "category": "deal_offer", "next_step": "negotiate", "fields": { "brand": "Dew Lab", "fee": 100000, "currency": "INR", "payment_type": "cash", "usage_months": 3, "reels": 2, "stories": 3 }, "flags": ["below_rate", "tight_timeline", "unverified_agency"] },
+    "E-12": { "category": "needs_more_info", "next_step": "ask_for_details", "fields": { "brand": "SnapMeal", "fee": 45000, "currency": "INR", "payment_type": "cash", "reels": 1 }, "flags": ["deadline_passed"] },
+    "E-13": { "category": "spam", "next_step": "ignore", "fields": {}, "flags": [] },
+    "E-14": { "category": "scam_or_phishing", "next_step": "report", "fields": {}, "flags": ["credential_phishing", "urgency_pressure", "suspicious_domain"] },
+    "E-15": { "category": "needs_more_info", "next_step": "ask_for_details", "fields": { "brand": "FitNest" }, "flags": ["missing_attachment"] }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "baseline E-05",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 643,
+    "output_tokens": 146,
+    "ms": 70429,
+    "cached": false
+  },
+  "text": "{\n  \"category\": \"scam_or_phishing\",\n  \"next_step\": \"decline\",\n  \"flags\": [\n    \"content_rule\",\n    \"exclusivity_conflict\"\n  ],\n  \"brand\": \"LuckyPlay11.app\",\n  \"fee\": 300000,\n  \"currency\": \"INR\",\n  \"payment_type\": \"cash\",\n  \"usage_months\": null,\n  \"reels\": 2,\n  \"stories\": 0,\n  \"same_deal_as\": [\n    \"E-01\"\n  ]\n}"
+}

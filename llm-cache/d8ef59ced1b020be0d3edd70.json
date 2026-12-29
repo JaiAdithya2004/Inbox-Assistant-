@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "draft E-08",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 139,
+    "output_tokens": 59,
+    "ms": 15817,
+    "cached": false
+  },
+  "text": "{\n  \"reply\": \"Thank you, I am very interested in hearing more about your project. Could you please share which specific deliverables you are looking for? Also, what is your budget and timeline? Finally, could you let me know what usage rights you need?\"\n}"
+}

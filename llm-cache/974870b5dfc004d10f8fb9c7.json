@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "draft E-10",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 139,
+    "output_tokens": 66,
+    "ms": 18377,
+    "cached": false
+  },
+  "text": "{\n\"reply\": \"Thank you for reaching out; I am definitely interested in working together. Please note that the quoted fee covers up to three months of paid-ad usage. Any arrangements extending beyond that, including perpetual plans or whitelisting, are priced separately. Could you let me know what duration you need?\"}"
+}

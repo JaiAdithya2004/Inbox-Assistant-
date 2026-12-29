@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "draft E-04",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 129,
+    "output_tokens": 63,
+    "ms": 15833,
+    "cached": false
+  },
+  "text": "{\n  \"reply\": \"Thank you for thinking of me for this campaign. Unfortunately, I must politely decline as I currently have an existing category exclusivity agreement that prevents me from taking on new projects in this space. I appreciate your understanding and wish you the best with finding the right partner.\"\n}"
+}

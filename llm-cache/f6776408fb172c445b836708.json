@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "baseline E-13",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 1203,
+    "output_tokens": 108,
+    "ms": 52493,
+    "cached": false
+  },
+  "text": "{\n  \"category\": \"spam\",\n  \"next_step\": \"ignore\",\n  \"flags\": [\"unverified_agency\", \"exclusivity_conflict\"],\"brand\":\"newsletter@creatorweekly.io\",\"fee\":null,\"currency\":null,\"payment_type\": \"none_stated\",\"usage_months\": null,\"reels\":0,\"stories\":0,\"same_deal_as\": [\"E-01\", \"E-02\", \"E-11\"]\n}"
+}

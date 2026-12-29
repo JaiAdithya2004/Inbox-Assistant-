@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "baseline E-12",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 1258,
+    "output_tokens": 159,
+    "ms": 63202,
+    "cached": false
+  },
+  "text": "{\n  \"category\": \"deal_offer\",\n  \"next_step\": \"negotiate\",\"flags\": [],\n  \"brand\": \"SnapMeal\",\n  \"fee\": 45000,\n  \"currency\": \"INR\",\n  \"payment_type\": \"cash\",\n  \"usage_months\": 3,\n  \"reels\": 1,\n  \"stories\": 0,\n  \"same_deal_as\": [\"E-02\", \"E-04\", \"E-05\", \"E-06\", \"E-07\", \"E-08\", \"E-09\", \"E-10\", \"E-11\"]\n}"
+}

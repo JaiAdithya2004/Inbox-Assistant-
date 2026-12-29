@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "baseline E-06",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 718,
+    "output_tokens": 81,
+    "ms": 48343,
+    "cached": false
+  },
+  "text": "{\n  \"category\": \"deal_offer\",\n  \"next_step\": \"negotiate\",\n  \"flags\": [],\"brand\":\"Chai & Co\",\"fee\":25000,\"currency\":\"INR\",\"payment_type\":\"cash\",\"usage_months\":3,\"reels\":1,\"stories\":0,\"same_deal_as\":[]\n}"
+}

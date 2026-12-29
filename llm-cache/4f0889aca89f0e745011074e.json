@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "extract E-08",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 183,
+    "output_tokens": 181,
+    "ms": 39489,
+    "cached": false
+  },
+  "text": "{\n  \"email_kind\": \"other\",\n  \"brand\": \"Urban Thread\",\n  \"contact_name\": \"Riya\",\n  \"sender_is_agency\": false,\n  \"product\": null,\n  \"product_category\": \"fashion\",\n  \"deliverables\": [\n    {\n      \"type\": \"other\",\n      \"count\": 1\n    }\n  ],\n  \"fee_amount\": null,\n  \"currency\": null,\n  \"payment_type\": \"none_stated\",\"gift_value_inr\": null,\n  \"usage_months\": null,\n  \"usage_perpetual\": false,\n  \"usage_whitelisting\": false,\n  \"asks_creator_to_pay\": false,\n  \"language\": \"english\"\n}"
+}

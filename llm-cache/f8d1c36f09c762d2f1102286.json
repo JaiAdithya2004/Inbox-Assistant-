@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "draft E-06",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 152,
+    "output_tokens": 56,
+    "ms": 15485,
+    "cached": false
+  },
+  "text": "{\n\"reply\": \"Thanks so much! I'm really interested in working with you. My fee for these deliverables is INR 40,000. Please share your business name, website, and let me know about the advance payment terms.\"}"
+}

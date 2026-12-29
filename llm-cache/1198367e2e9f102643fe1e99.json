@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "extract E-04",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 209,
+    "output_tokens": 201,
+    "ms": 42211,
+    "cached": false
+  },
+  "text": "{\n  \"email_kind\": \"other\",\n  \"brand\": \"Pixelon\",\n  \"contact_name\": \"Riya\",\n  \"sender_is_agency\": false,\n  \"product\": \"Pixelon 9 smartphone\",\n  \"product_category\": \"smartphones\",\n  \"deliverables\": [\n    {\n      \"type\": \"youtube_integration\",\n      \"count\": 1\n    }\n  ],\n  \"fee_amount\": 1200,\n  \"currency\": \"USD\",\n  \"payment_type\": \"none_stated\",\n  \"gift_value_inr\": null,\n  \"usage_months\": null,\n  \"usage_perpetual\": false,\n  \"usage_whitelisting\": false,\n  \"asks_creator_to_pay\": false,\n  \"language\": \"english\"\n}"
+}

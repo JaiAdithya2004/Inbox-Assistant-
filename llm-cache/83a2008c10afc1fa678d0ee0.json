@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "extract E-03",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 216,
+    "output_tokens": 205,
+    "ms": 42021,
+    "cached": false
+  },
+  "text": "{\n  \"email_kind\": \"brand_outreach\",\n  \"brand\": \"glowstar-official.co\",\n  \"contact_name\": null,\n  \"sender_is_agency\": false,\n  \"product\": null,\n  \"product_category\": \"unknown\",\n  \"deliverables\": [\n    {\n      \"type\": \"instagram_reel\",\n      \"count\": 1\n    }\n  ],\n  \"fee_amount\": 2999,\n  \"currency\": \"INR\",\n  \"payment_type\": \"cash\",\n  \"gift_value_inr\": 20000,\n  \"usage_months\": null,\n  \"usage_perpetual\": false,\n  \"usage_whitelisting\": false,\n  \"asks_creator_to_pay\": true,\n  \"language\": \"english\"\n}"
+}

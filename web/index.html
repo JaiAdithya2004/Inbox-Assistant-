@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand deal inbox</title>
+<style>
+  :root { color-scheme: light dark; --line: color-mix(in srgb, currentColor 15%, transparent); --red: #d33; --amber: #b7791f; --green: #2f855a; }
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 0; }
+  header { padding: 12px 20px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 18px; margin: 0; }
+  main { display: grid; grid-template-columns: minmax(250px, 340px) 1fr; }
+  nav { border-right: 1px solid var(--line); }
+  nav h2 { font-size: 12px; text-transform: uppercase; opacity: .6; margin: 16px 16px 4px; }
+  nav button { display: block; width: 100%; text-align: left; border: 0; border-left: 4px solid transparent; background: none; color: inherit; font: inherit; padding: 8px 14px; cursor: pointer; }
+  nav button[aria-current="true"] { background: var(--line); }
+  nav small { display: block; opacity: .7; }
+  .scam_or_phishing { border-left-color: var(--red) !important; }
+  .not_a_fit, .needs_more_info { border-left-color: var(--amber) !important; }
+  .deal_offer { border-left-color: var(--green) !important; }
+  article { padding: 8px 24px 40px; max-width: 760px; min-width: 0; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; }
+  dt { opacity: .6; } dd { margin: 0; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: 8px; padding: 12px; font: inherit; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 170px; font: inherit; padding: 12px; }
+  .warn { border: 2px solid var(--red); border-radius: 8px; padding: 8px 12px; }
+  @media (max-width: 700px) { main { grid-template-columns: 1fr; } nav { border-right: 0; } }
+</style>
+</head>
+<body>
+<header><h1>Brand deal inbox</h1><div id="today">Loading…</div></header>
+<main><nav id="list"></nav><article id="detail"></article></main>
+<script src="/app.js"></script>
+</body>
+</html>

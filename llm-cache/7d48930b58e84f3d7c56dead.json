@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "baseline H-04",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 519,
+    "output_tokens": 139,
+    "ms": 56242,
+    "cached": false
+  },
+  "text": "{\n  \"category\": \"spam\",\n  \"next_step\": \"ignore\",\n  \"flags\": [\n    \"unverified_agency\",\n    \"pay_to_join\",\n    \"exclusivity_conflict\"\n  ],\n  \"brand\": \"Nova Phones\",\n  \"fee\": null,\n  \"currency\": null,\n  \"payment_type\": \"none_stated\",\n  \"usage_months\": null,\n  \"reels\": 0,\n  \"stories\": 0,\n  \"same_deal_as\": [\n    \"H-01\"\n  ]\n}"
+}

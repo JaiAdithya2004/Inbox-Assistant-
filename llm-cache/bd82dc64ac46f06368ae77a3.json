@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "baseline E-08",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 915,
+    "output_tokens": 81,
+    "ms": 46298,
+    "cached": false
+  },
+  "text": "{\n  \"category\": \"deal_offer\",\n  \"next_step\": \"ask_for_details\",\"flags\": [],\"brand\":\"Urban Thread\",\"fee\":null,\"currency\":\"INR\",\"payment_type\": \"cash\",\"usage_months\": null,\"reels\": 1,\"stories\": 0,\"same_deal_as\": [ \"E-06\" ]}"
+}

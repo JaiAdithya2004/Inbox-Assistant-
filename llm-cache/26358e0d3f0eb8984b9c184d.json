@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "extract E-09",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 202,
+    "output_tokens": 225,
+    "ms": 44281,
+    "cached": false
+  },
+  "text": "{\n  \"email_kind\": \"bulk_newsletter_or_advert\",\n  \"brand\": \"BrewBox\",\n  \"contact_name\": \"Riya\",\n  \"sender_is_agency\": false,\n  \"product\": \"cold brew kit\",\n  \"product_category\": \"food_beverage\",\n  \"deliverables\": [\n    {\n      \"type\": \"instagram_reel\",\n      \"count\": 1\n    },\n    {\n      \"type\": \"instagram_story\",\n      \"count\": 2\n    }\n  ],\n  \"fee_amount\": null,\n  \"currency\": null,\n  \"payment_type\": \"none_stated\",\n  \"gift_value_inr\": 3500,\n  \"usage_months\": null,\n  \"usage_perpetual\": false,\n  \"usage_whitelisting\": false,\n  \"asks_creator_to_pay\": false,\n  \"language\": \"english\"\n}"
+}

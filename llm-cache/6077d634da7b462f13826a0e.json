@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "baseline E-14",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 1322,
+    "output_tokens": 178,
+    "ms": 68928,
+    "cached": false
+  },
+  "text": "{\n  \"category\": \"scam_or_phishing\",\n  \"next_step\": \"report\",\n  \"flags\": [\n    \"unverified_agency\",\n    \"urgency_pressure\",\n    \"free_mail_sender\",\n    \"suspicious_domain\",\n    \"personal_data_request\"\n  ],\n  \"brand\": \"YouTube Copyright Centre\",\n  \"fee\": null,\n  \"currency\": null,\n  \"payment_type\": \"none_stated\",\n  \"usage_months\": null,\n  \"reels\": 0,\n  \"stories\": 0,\n  \"same_deal_as\": [\n    \"E-01\",\n    \"E-02\",\n    \"E-11\"\n  ]\n}"
+}
