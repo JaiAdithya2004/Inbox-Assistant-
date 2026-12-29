@@ -29,7 +29,11 @@ export function toTerms(x: Extraction | null, email: Email): Terms {
   const text = `${email.subject}\n${email.body}`;
   const dates = datesIn(email.body, email.received_at);
   const worth = text.match(/\bworth\s+((?:rs\.?|inr|\u20b9)\s*[\d,]+(?:\s*(?:k|lakh))?)/i);
-  const gifting = x?.payment_type === 'gifting' || (x?.fee_amount == null || worth !== null) && GIFTING.test(text) && !/\b(fee|budget|pay(ment)?)\b/i.test(text);
+  const feeWords = /\b(fee|budget|pay(ing|ment)?)\b/i.test(text);
+  // A stated cash fee beats the model's "gifting" label: losing real money is the worse mistake.
+  const worthAmount = worth ? amountsIn(worth[1]!)[0]! : null;
+  const paid = x?.fee_amount != null && x.fee_amount !== worthAmount && (feeWords || !GIFTING.test(text));
+  const gifting = !paid && (x?.payment_type === 'gifting' || ((x?.fee_amount == null || worth !== null) && GIFTING.test(text) && !feeWords));
   return {
     brand: x?.brand ?? null,
     contact_name: x?.contact_name ?? null,
@@ -41,7 +45,7 @@ export function toTerms(x: Extraction | null, email: Email): Terms {
     fee: gifting ? null : (x?.fee_amount ?? null),
     currency: gifting || x?.fee_amount == null ? null : (x.currency ?? (/\$|\bUSD\b/i.test(text) ? 'USD' : 'INR')),
     payment_type: gifting ? 'gifting' : x?.fee_amount != null ? 'cash' : (x?.payment_type ?? 'none_stated'),
-    gift_value_inr: x?.gift_value_inr ?? (gifting ? (worth ? amountsIn(worth[1]!)[0]! : (x?.fee_amount ?? null)) : null),
+    gift_value_inr: x?.gift_value_inr ?? (gifting ? (worthAmount ?? x?.fee_amount ?? null) : null),
     start_date: dates.start,
     deadline: dates.end,
     usage_months: x?.usage_months ?? null,

@@ -78,10 +78,11 @@ The answers are in [eval/expected.json](eval/expected.json), written before any 
 |---|---|---|---|---|---|---|---|
 | 15 inbox emails | **model + code** | **15/15** | **15/15** | 47/48 | 96% | 100% | 15/15 |
 | 15 inbox emails | model only | 10/15 | 9/15 | 46/48 | 25% | 24% | 0/15 |
-| 6 unseen emails | **model + code** | **5/6** | **4/6** | 12/16 | 63% | 100% | 6/6 |
+| 6 unseen emails, before the fee fix | **model + code** | **5/6** | **4/6** | 12/16 | 63% | 100% | 6/6 |
+| 6 emails, after the fee fix (one no longer unseen) | model + code | 5/6 | 5/6 | 15/16 | 63% | 100% | 6/6 |
 | 6 unseen emails | model only | 3/6 | 3/6 | 16/16 | 20% | 40% | 2/6 |
 
-**Do not read 15/15 as accuracy on new mail.** I wrote the rules with those 15 emails in view, then fixed them after seeing the first run. The unseen set is the better guide, and it is small and was written by the same author as the rules, so real mail will be harder still.
+**Do not read 15/15 as accuracy on new mail.** I wrote the rules with those 15 emails in view, then fixed them after seeing the first run. The unseen set, before the fee fix, is the better guide, and it is small and was written by the same author as the rules, so real mail will be harder still.
 
 ### First version, and what changed
 
@@ -95,9 +96,14 @@ The first run scored 13/14 on category and next step (the answer key had left ou
 | Payment type often missing | Derived from the fee |
 | The Hinglish email got an English reply | Language read from the text; template used if the model answers in English |
 
+### Fixed after the unseen set was scored
+
+**A paid offer was read as free product (H-01).** The model's first answer invented a gift value, code rejected it and asked again, and the second answer had the right fee but labelled it "gifting". Code trusted the label and dropped "Rs 1.6 lakh". This was the worst failure, because it hid real money. A stated fee now beats the model's label.
+
+Because I fixed it after seeing the result, H-01 no longer counts as unseen. The honest unseen score is the "before" row. Before: [eval/report-before-fee-fix.md](eval/report-before-fee-fix.md). After: [eval/report.md](eval/report.md).
+
 ### What it still gets wrong
 
-- **A paid offer read as free product (unseen H-01).** "Fee Rs 1.6 lakh" was labelled gifting by the model. Code trusted the label and dropped the fee. This is the worst failure: it hides real money. The fix is to treat a stated fee as cash unless the text says product only. I have not applied it, so the unseen numbers stay unseen.
 - **An advert called a scam (unseen H-04).** "Buy 10k followers" was read by the model as asking the creator to pay. The safe direction, but the wrong label.
 - **E-05 reels.** The model recorded "2 reels and a YouTube shoutout" as 2 shoutouts. The decision (decline) is unaffected.
 - **Extra flag on E-07** (suspicious domain) that the answer key did not list. It is arguably right.

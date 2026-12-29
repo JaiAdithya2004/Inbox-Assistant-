@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|---|---|---|
 | inbox (15 emails) | model + rules | 1 | 15/15 | 15/15 | 47/48 | 96% | 100% | 15/15 |
 | inbox (15 emails) | model only | 1 | 10/15 | 9/15 | 46/48 | 25% | 24% | 0/15 |
-| holdout (6 unseen) | model + rules | 1 | 5/6 | 4/6 | 12/16 | 63% | 100% | 6/6 |
+| holdout (6 unseen) | model + rules | 1 | 5/6 | 5/6 | 15/16 | 63% | 100% | 6/6 |
 | holdout (6 unseen) | model only | 1 | 3/6 | 3/6 | 16/16 | 20% | 40% | 2/6 |
 
 Extraction call averages over 22 calls: 201 input tokens, 195 output tokens, 41.6 s (timings are from the live run that filled the cache).
@@ -70,10 +70,6 @@ Extraction call averages over 22 calls: 201 input tokens, 195 output tokens, 41.
 
 ### holdout (6 unseen), model + rules, run 1
 
-- H-01 next_step: expected accept, got negotiate
-- H-01 fee: expected 160000, got nothing
-- H-01 currency: expected INR, got nothing
-- H-01 payment_type: expected cash, got gifting
 - H-03 flags not in the answer key: personal_data_request
 - H-04 category: expected spam, got scam_or_phishing
 - H-04 next_step: expected ignore, got report

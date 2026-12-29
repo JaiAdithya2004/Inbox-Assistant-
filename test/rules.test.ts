@@ -102,6 +102,15 @@ test('replies are worded for whoever receives them, in their language', () => {
   assert.match(template(chai!, draftPoints(chai!, profile), profile), /meri fee INR 40,000 hai/);
 });
 
+test('a stated fee survives the model calling it gifting', () => {
+  const paid = { ...email('E-08'), body: 'We would like one video. Fee Rs 1.6 lakh, to go live by 15 December.' };
+  const terms = toTerms({ ...blank, fee_amount: 160000, payment_type: 'gifting' }, paid);
+  assert.equal(terms.fee, 160000);
+  assert.equal(terms.payment_type, 'cash');
+  // The value of a free kit is still not a fee.
+  assert.equal(toTerms({ ...blank, fee_amount: 3500, payment_type: 'gifting' }, email('E-09')).fee, null);
+});
+
 test('a draft cannot introduce numbers, links or personal details', () => {
   const [deal] = buildDeals([read(email('E-06'), { brand: 'Chai & Co', fee_amount: 25000, payment_type: 'cash', deliverables: [{ type: 'instagram_reel', count: 1 }] })], profile);
   const points = ['Say your fee for these deliverables is INR 40,000.'];
