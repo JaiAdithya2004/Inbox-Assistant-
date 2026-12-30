@@ -14,6 +14,23 @@ export function amountsIn(text: string): number[] {
   return out;
 }
 
+/** "1,40,000 instead of 1,20,000" or "from 1,20,000 to 1,40,000": the price that was replaced and the one that replaces it. */
+export function revisedAmount(text: string): { old: number; now: number } | null {
+  const amount = String.raw`(?:(?:rs\.?|inr|usd|\u20b9|\$)\s*)?(\d[\d,]*(?:\.\d+)?(?:\s*(?:k|thousand|lakhs?|lac|crore)\b)?)`;
+  const patterns: [string, 'oldFirst' | 'newFirst'][] = [
+    [String.raw`\bfrom\s+${amount}\s+to\s+${amount}`, 'oldFirst'],
+    [String.raw`${amount}\s*,?\s+(?:instead of|rather than)\s+${amount}`, 'newFirst'],
+    [String.raw`\b(?:instead of|rather than)\s+${amount}[^.\d$\u20b9]{0,40}?${amount}`, 'oldFirst'],
+  ];
+  for (const [source, order] of patterns) {
+    const m = text.match(new RegExp(source, 'i'));
+    if (!m) continue;
+    const [a, b] = [amountsIn(m[1]!)[0]!, amountsIn(m[2]!)[0]!];
+    return order === 'oldFirst' ? { old: a, now: b } : { old: b, now: a };
+  }
+  return null;
+}
+
 export function addDays(isoDate: string, days: number): string {
   return new Date(Date.parse(`${isoDate}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
 }

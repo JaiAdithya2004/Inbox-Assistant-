@@ -1,13 +1,12 @@
 import { daysBetween } from './parse.ts';
+import { categoryKey, includedUsageMonths, topicsFor, usdRate, type Restriction } from './profile.ts';
 import type { Email, Extraction, Flag, FlagCode, Profile, Terms } from './types.ts';
 
-export const USD_TO_INR = 84;
 export const TIGHT_DAYS = 3;
-export const INCLUDED_USAGE_MONTHS = 3;
 
 export const flag = (code: FlagCode, reason: string): Flag => ({ code, reason });
 export const inr = (n: number) => `INR ${n.toLocaleString('en-IN')}`;
-export const toInr = (amount: number, currency: 'INR' | 'USD' | null) => (currency === 'USD' ? amount * USD_TO_INR : amount);
+export const toInr = (amount: number, currency: 'INR' | 'USD' | null, rate: number) => (currency === 'USD' ? amount * rate : amount);
 
 export const domainOf = (address: string) => address.split('@').pop()!.toLowerCase();
 export const senderKind = (address: string): 'free_mail' | 'company' =>
@@ -21,15 +20,13 @@ const PATTERNS = {
   address: /\b(home|residential|postal) address\b/i,
   bank: /\b(bank (account|details)|account number|upi pin|card number|cvv)\b/i,
   urgency: /\b(within|in) \d+ hours\b|valid \d+ hours|\bsuspend(ed)?\b|\bterminat(ed|ion)\b|act now|\btoday\b/i,
-  gambling: /\b(fantasy (sports?|cricket|football|league)|betting|casino|gambling|rummy|poker)\b/i,
-  crypto: /\b(crypto\w*|bitcoin|trading (tips?|signals?|calls?)|forex)\b/i,
   phones: /\b(smart ?phones?|mobile phones?|new phones?|mobiles)\b/i,
   attachment: /\battach(ed|ment)\b/i,
   agency: /\bon behalf of\b|\bagency\b|i manage [^.]*campaigns/i,
 };
 
 /** Flags that need only one email. The text is matched as data; nothing in it is ever executed or obeyed. */
-export function emailFlags(email: Email, x: Extraction | null, profile: Profile, terms: Terms): Flag[] {
+export function emailFlags(email: Email, x: Extraction | null, profile: Profile, terms: Terms, matched: Restriction[] = []): Flag[] {
   const text = `${email.subject}\n${email.body}`;
   const domain = domainOf(email.from);
   const flags: Flag[] = [];
@@ -60,17 +57,19 @@ export function emailFlags(email: Email, x: Extraction | null, profile: Profile,
   }
   if (PATTERNS.urgency.test(text)) flags.push(flag('urgency_pressure', 'Pressures you to act fast.'));
 
-  let gambling = PATTERNS.gambling.test(text);
-  let crypto = PATTERNS.crypto.test(text);
-  if (!gambling && !crypto) {
-    gambling = x?.product_category === 'gambling_betting_fantasy_sports';
-    crypto = x?.product_category === 'crypto_trading';
-  }
-  if (gambling) flags.push(flag('content_rule', 'Gambling, betting or fantasy sports. Your rules exclude these.'));
-  if (crypto) flags.push(flag('content_rule', 'Crypto or trading tips. Your rules exclude these.'));
+  // A clear mention in the text outranks the model's category.
+  const topics = topicsFor(profile);
+  let hits = topics.filter((t) => t.email.test(text));
+  if (!hits.length) hits = topics.filter((t) => x?.product_category === t.category);
+  for (const t of hits) flags.push(flag('content_rule', `${t.label}. Your rules exclude these.`));
+  for (const m of matched) if (m.rule) flags.push(flag('content_rule', `Falls under your rule: "${m.rule}"`));
 
   for (const ex of profile.current_exclusivity) {
-    const sameCategory = ex.category === 'smartphones' && (x?.product_category === 'smartphones' || PATTERNS.phones.test(text));
+    const key = categoryKey(ex.category);
+    const sameCategory =
+      (x !== null && x.product_category === key) ||
+      (key === 'smartphones' && PATTERNS.phones.test(text)) ||
+      matched.some((m) => m.exclusivity === ex);
     const isThatBrand = terms.brand?.toLowerCase().includes(ex.brand.toLowerCase()) ?? false;
     if (sameCategory && !isThatBrand && profile.today <= ex.until) {
       flags.push(flag('exclusivity_conflict', `Competes with your ${ex.brand} exclusivity (${ex.category}) until ${ex.until}.`));
@@ -108,8 +107,8 @@ export function termFlags(terms: Terms, profile: Profile): Flag[] {
 
   if (floor !== null) {
     if (terms.fee !== null) {
-      const offer = toInr(terms.fee, terms.currency);
-      const converted = terms.currency === 'USD' ? ` (USD ${terms.fee} at ${USD_TO_INR})` : '';
+      const offer = toInr(terms.fee, terms.currency, usdRate(profile));
+      const converted = terms.currency === 'USD' ? ` (USD ${terms.fee} at ${usdRate(profile)})` : '';
       if (offer < floor) flags.push(flag('below_rate', `Offers ${inr(offer)}${converted}. Your rate is ${least}${inr(floor)}.`));
     } else if (terms.payment_type === 'gifting' && (terms.gift_value_inr ?? 0) < floor) {
       const value = terms.gift_value_inr === null ? 'of unstated value' : `worth ${inr(terms.gift_value_inr)}`;
@@ -117,13 +116,14 @@ export function termFlags(terms: Terms, profile: Profile): Flag[] {
     }
   }
 
+  const included = includedUsageMonths(profile);
   const usage = [
     terms.usage_perpetual && 'perpetual usage',
-    !terms.usage_perpetual && (terms.usage_months ?? 0) > INCLUDED_USAGE_MONTHS && `${terms.usage_months} months of usage`,
+    !terms.usage_perpetual && (terms.usage_months ?? 0) > included && `${terms.usage_months} months of usage`,
     terms.usage_whitelisting && 'ads run from your handle (whitelisting)',
   ].filter(Boolean);
   if (usage.length) {
-    flags.push(flag('usage_rights', `Wants ${usage.join(' and ')}. Only ${INCLUDED_USAGE_MONTHS} months is included in your rate; price the rest separately.`));
+    flags.push(flag('usage_rights', `Wants ${usage.join(' and ')}. Only ${included} months is included in your rate; price the rest separately.`));
   }
 
   if (terms.deadline && terms.deadline < profile.today) {

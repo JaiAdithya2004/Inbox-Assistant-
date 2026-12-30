@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "extract X-03",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 198,
+    "output_tokens": 204,
+    "ms": 53645,
+    "cached": false
+  },
+  "text": "{\n  \"email_kind\": \"other\",\n  \"brand\": \"MuscleMint\",\n  \"contact_name\": \"Sana\",\n  \"sender_is_agency\": false,\n  \"product\": \"whey protein and creatine\",\n  \"product_category\": \"food_beverage\",\n  \"deliverables\": [\n    {\n      \"type\": \"instagram_reel\",\"count\": 1}\n    ],\n  \"fee_amount\": 30000,\n  \"currency\": \"INR\",\n  \"payment_type\": \"none_stated\",\n  \"gift_value_inr\": null,\n  \"usage_months\": null,\n  \"usage_perpetual\": false,\n  \"usage_whitelisting\": false,\n  \"asks_creator_to_pay\": false,\n  \"language\": \"english\"\n}"
+}

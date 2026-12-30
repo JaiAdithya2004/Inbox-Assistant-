@@ -1,0 +1,20 @@
+{
+  "name": "Arjun Rao",
+  "email": "arjun.cooks@example.com",
+  "base_rates_inr": {
+    "instagram_reel": 20000,
+    "instagram_story": 4000
+  },
+  "currency_note": "Use 1 USD = 90 INR for comparisons.",
+  "current_exclusivity": [
+    {
+      "brand": "PeakFuel",
+      "category": "protein and nutrition supplements",
+      "until": "2027-06-30",
+      "terms": "No content for competing supplement brands."
+    }
+  ],
+  "content_rules": ["No alcohol or tobacco brands.", "Never pays to join programmes."],
+  "usage_rights_policy": "Up to 6 months of paid-ad usage is included in the rate.",
+  "today": "2027-03-10"
+}

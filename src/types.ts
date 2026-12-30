@@ -12,12 +12,9 @@ export type Email = z.infer<typeof Email>;
 export const Profile = z.object({
   name: z.string(),
   email: z.string(),
-  base_rates_inr: z.object({
-    instagram_reel: z.number(),
-    instagram_story: z.number(),
-    youtube_integration: z.number(),
-    youtube_dedicated_video: z.number(),
-  }),
+  // Any deliverable may be left out: a creator need not be on every platform.
+  base_rates_inr: z.record(z.string(), z.number()),
+  currency_note: z.string().optional(),
   current_exclusivity: z.array(
     z.object({ brand: z.string(), category: z.string(), until: z.string(), terms: z.string() }),
   ),

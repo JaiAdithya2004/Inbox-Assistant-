@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "baseline E-09",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 1005,
+    "output_tokens": 79,
+    "ms": 46278,
+    "cached": false
+  },
+  "text": "{\n  \"category\": \"deal_offer\",\n  \"next_step\": \"negotiate\",\"flags\": [],\"brand\":\"BrewBox\",\"fee\":0,\"currency\":\"INR\",\"payment_type\":\"gifting\",\"usage_months\":1,\"reels\":1,\"stories\":2,\"same_deal_as\":[\"E-06\"]\n}"
+}

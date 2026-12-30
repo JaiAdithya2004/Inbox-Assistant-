@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "baseline E-02",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 816,
+    "output_tokens": 82,
+    "ms": 48462,
+    "cached": false
+  },
+  "text": "{\n  \"category\": \"deal_offer\",\n  \"next_step\": \"negotiate\",\"flags\": [],\"brand\":\"Dew Lab\",\"fee\":100000,\"currency\":\"INR\",\"payment_type\":\"cash\",\"usage_months\":3,\"reels\":2,\"stories\":3,\"same_deal_as\":[\"E-01\"]}"
+}

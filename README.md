@@ -27,7 +27,17 @@ Model answers for the committed data are cached in `llm-cache/`, so these comman
 - add a free `GEMINI_API_KEY`, or
 - leave it empty and run [Ollama](https://ollama.com) with `ollama pull qwen3.5:4b`.
 
-Other inboxes: `npm start -- --inbox path.json --profile path.json`. Add `--no-cache` to force live calls.
+Add `--no-cache` to force live calls.
+
+### A different creator and inbox
+
+No code changes are needed. `examples/other-creator/` has a second creator (other rates, rules, exclusivity, exchange rate and usage terms) with 5 emails:
+
+```bash
+node src/cli.ts --inbox examples/other-creator/inbox.json --profile examples/other-creator/creator_profile.json --out out/other-creator
+```
+
+Expected answers were decided before the model ran. **4 of 5 were right.** The miss: a phone brand's offer (X-05) was declined because the model said it fell under "No alcohol or tobacco brands". One email (X-04) also came out with no brand name.
 
 ## Design
 
@@ -54,11 +64,20 @@ Why split it this way:
 - The model has no tools. It returns JSON in a fixed shape that has no field for category or action.
 - Each email is read alone, so one email cannot influence how another is read.
 - Code detects injection text itself. E-07 is reported as a scam even if the model is completely fooled (there is a test for this).
-- Scam and spam emails never join a deal. A third party cannot overwrite a fee the brand stated.
+- Scam and spam emails never join a deal. The latest stated fee wins; if someone other than the brand changes the brand's figure, it is applied but flagged to confirm, and the next step becomes negotiate. When one email says "X instead of Y" or "from Y to X", the code takes X; other wordings with two prices rely on the model.
 - Reply points are built from checked fields, never from the sender's sentences. A draft that adds a number, link or personal detail is replaced by a template. Greeting and sign-off are written by code.
 - The web page inserts email text as text only, makes no links, sends a strict Content-Security-Policy and listens on localhost.
 
-Limits: these checks are English keyword patterns, and only the smartphone exclusivity and the gambling and crypto rules are wired in. A new kind of rule in a profile needs code. These checks are also easy to evade: a scam worded politely, or an injection phrased differently, can get past them. The product and contact names in a draft still come from the model's reading of the email.
+### What comes from the profile
+
+Rates, exchange rate, included usage months, exclusivity, content rules, name and date are all read from the profile. No email ID, brand or expected answer is in the processing code.
+
+- Gambling and crypto rules, and exclusivity in a category the model already labels, are checked by code.
+- Any other rule or exclusivity is put to the model in a separate call per email. These checks are less reliable than the code ones (see the miss above).
+- The exchange rate and usage months are read from sentences in the profile ("1 USD = 90 INR", "6 months"). If they are worded differently, the code falls back to 84 and 3 without saying so.
+- Only Instagram and YouTube deliverables, and only INR and USD, are understood.
+
+Limits: the scam and injection checks are English keyword patterns and are easy to evade. A scam worded politely can get past them. The product and contact names in a draft still come from the model's reading of the email. The local model reads at most 4,096 tokens, so a very long thread is cut off without warning.
 
 ### Judgment calls
 
@@ -77,10 +96,10 @@ The answers are in [eval/expected.json](eval/expected.json), written before any 
 | Set | System | Category | Next step | Fields | Flag precision | Flag recall | Grouping |
 |---|---|---|---|---|---|---|---|
 | 15 inbox emails | **model + code** | **15/15** | **15/15** | 47/48 | 96% | 100% | 15/15 |
-| 15 inbox emails | model only | 10/15 | 9/15 | 46/48 | 25% | 24% | 0/15 |
+| 15 inbox emails | model only | 11/15 | 9/15 | 46/48 | 33% | 28% | 1/15 |
 | 6 unseen emails, before the fee fix | **model + code** | **5/6** | **4/6** | 12/16 | 63% | 100% | 6/6 |
 | 6 emails, after the fee fix (one no longer unseen) | model + code | 5/6 | 5/6 | 15/16 | 63% | 100% | 6/6 |
-| 6 unseen emails | model only | 3/6 | 3/6 | 16/16 | 20% | 40% | 2/6 |
+| 6 unseen emails | model only | 2/6 | 3/6 | 16/16 | 11% | 20% | 3/6 |
 
 **Do not read 15/15 as accuracy on new mail.** I wrote the rules with those 15 emails in view, then fixed them after seeing the first run. The unseen set, before the fee fix, is the better guide, and it is small and was written by the same author as the rules, so real mail will be harder still.
 
@@ -110,7 +129,7 @@ Because I fixed it after seeing the result, H-01 no longer counts as unseen. The
 - **Brand names** can pick up extra words ("Paperleaf notebooks"), which would split a deal across groups.
 - **Drafts** from a 4B model are stiff and need a read-through. Hinglish replies usually come from the template.
 
-The model-only grouping score of 0/15 comes from one answer that linked emails to everything before them, which chained the whole inbox together. It shows how fragile model grouping is, not that every pairing was wrong.
+The model-only grouping score of 1/15 comes from answers that linked emails to most of those before them, which chained the inbox together. It shows how fragile model grouping is, not that every pairing was wrong.
 
 ### Not measured
 
@@ -146,7 +165,7 @@ What else 1,000 a day needs:
 - Check sender authentication (SPF, DKIM, DMARC) and domain age instead of guessing from the domain's spelling.
 - A much larger test set of real, consented emails, labelled by someone who did not write the rules.
 - Let the creator correct a result in the web page and add each correction to the test set.
-- Move rules such as content bans and rates fully into the profile, so a new creator needs no code change.
+- Give the profile explicit fields for the exchange rate and usage months, and make model-checked rules ask the creator to confirm instead of declining.
 
 ## How AI coding tools were used
 

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "X-01",
+    "received_at": "2027-03-08 09:10",
+    "from": "meera@copperpot.example.com",
+    "subject": "Two reels for our new pan",
+    "body": "Hi Arjun, I'm Meera from CopperPot. We'd love 2 Instagram reels featuring our new cast iron pan. Our fee is INR 50,000 and the reels should be live by 25 April.\n\nMeera"
+  },
+  {
+    "id": "X-02",
+    "received_at": "2027-03-08 11:30",
+    "from": "karan@hillbrew.example.com",
+    "subject": "Craft beer launch",
+    "body": "Hey Arjun, HillBrew is launching a new craft beer and we'd like 1 Instagram reel from you. Budget is INR 60,000, live by 30 April.\n\nKaran"
+  },
+  {
+    "id": "X-03",
+    "received_at": "2027-03-09 08:45",
+    "from": "sana@musclemint.example.com",
+    "subject": "Whey protein collab",
+    "body": "Hi Arjun, MuscleMint makes whey protein and creatine. We'd like 1 Instagram reel, fee INR 30,000, by 20 April.\n\nSana"
+  },
+  {
+    "id": "X-04",
+    "received_at": "2027-03-09 15:00",
+    "from": "dev@spiceroute.example.com",
+    "subject": "Revised fee for the reel",
+    "body": "Hi Arjun, about the 1 Instagram reel for our masala range: we can now offer a fee of Rs 25,000 instead of Rs 18,000. Live by 15 April.\n\nDev"
+  },
+  {
+    "id": "X-05",
+    "received_at": "2027-03-10 10:00",
+    "from": "liu@zentel.example.com",
+    "subject": "Zentel phone review reel",
+    "body": "Hello Arjun, we'd like 1 Instagram reel showing food photography on the Zentel Z2 smartphone. We can pay USD 300, live by 22 April, with 5 months of paid-ad usage.\n\nLiu"
+  }
+]

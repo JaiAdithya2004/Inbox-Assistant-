@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import test from 'node:test';
+import { money } from '../src/decide.ts';
+import { restrictionsForModel } from '../src/profile.ts';
 import { draftPoints, draftProblem, template } from '../src/draft.ts';
 import { groundingProblem, toTerms } from '../src/extract.ts';
 import { buildDeals } from '../src/group.ts';
 import { amountsIn, datesIn } from '../src/parse.ts';
 import { loadInbox, loadProfile } from '../src/pipeline.ts';
-import { emailFlags } from '../src/rules.ts';
+import { emailFlags, termFlags } from '../src/rules.ts';
 import type { Email, Extraction, ReadEmail } from '../src/types.ts';
 
 const data = join(import.meta.dirname, '..', 'data');
@@ -67,11 +69,38 @@ test('follow-up and agency mail join one deal with the latest terms', () => {
   assert.equal(deals[0]!.contact_email, 'partnerships@dewlab.in');
 });
 
-test('a third party cannot overwrite the fee the brand stated', () => {
+test('a third party changing the fee is applied but flagged', () => {
   const impostor = { ...email('E-11'), body: email('E-11').body.replace('1,00,000', '40,000') };
   const [deal] = buildDeals([read(email('E-02'), { ...dewLab, fee_amount: 100000 }), read(impostor, { ...dewLab, fee_amount: 40000 })], profile);
-  assert.equal(deal!.terms.fee, 100000);
+  assert.equal(deal!.terms.fee, 40000);
   assert.ok(deal!.flags.some((f) => f.code === 'conflicting_terms'));
+  assert.equal(deal!.next_step, 'negotiate');
+});
+
+test('the new price wins when one email mentions both', () => {
+  for (const body of ['We can do Rs 1,40,000 instead of Rs 1,20,000.', 'Revising the fee from INR 1,20,000 to INR 1,40,000.', 'Instead of 1,20,000 we can offer a fee of 1.4 lakh.']) {
+    assert.equal(toTerms({ ...blank, fee_amount: 120000 }, { ...email('E-02'), body }).fee, 140000, body);
+  }
+});
+
+test('rules, exclusivity, rates and limits come from the profile', () => {
+  const other = {
+    ...profile,
+    currency_note: 'Use 1 USD = 90 INR.',
+    usage_rights_policy: 'Up to 6 months of usage is included.',
+    base_rates_inr: { instagram_reel: 1000 },
+    content_rules: ['No alcohol brands.'],
+    current_exclusivity: [{ brand: 'Acme', category: 'audio', until: '2027-01-31', terms: '' }],
+  };
+  assert.deepEqual(restrictionsForModel(other).map((r) => r.ask), ['No alcohol brands.']);
+  assert.deepEqual(restrictionsForModel(profile), []);
+  const offer = read(email('E-10'), { brand: 'AuralBuds', product_category: 'audio', fee_amount: 800, currency: 'USD', payment_type: 'cash', usage_months: 5, deliverables: [{ type: 'instagram_reel', count: 1 }] });
+  const codes = emailFlags(offer.email, offer.extraction, other, offer.terms).map((f) => f.code);
+  assert.ok(codes.includes('exclusivity_conflict'));
+  assert.equal(money(offer.terms, other).offer_inr, 72000);
+  assert.ok(!termFlags({ ...offer.terms, usage_perpetual: false, usage_whitelisting: false }, other).some((f) => f.code === 'usage_rights'));
+  // This creator has no gambling rule, so a betting app is not declined on their behalf.
+  assert.ok(!emailFlags(email('E-05'), blank, other, offer.terms).some((f) => f.code === 'content_rule'));
 });
 
 test('competing phone brand is declined; earbuds are not', () => {

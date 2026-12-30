@@ -1,3 +1,4 @@
+import { usdRate } from './profile.ts';
 import { rateFloor, toInr } from './rules.ts';
 import type { Category, Flag, FlagCode, NextStep, Profile, ReadEmail, Terms } from './types.ts';
 
@@ -40,6 +41,6 @@ export function nextStep(category: Category, terms: Terms, flags: Flag[]): NextS
 export function money(terms: Terms, profile: Profile) {
   return {
     floor_inr: rateFloor(terms, profile).floor,
-    offer_inr: terms.fee === null ? null : toInr(terms.fee, terms.currency),
+    offer_inr: terms.fee === null ? null : toInr(terms.fee, terms.currency, usdRate(profile)),
   };
 }

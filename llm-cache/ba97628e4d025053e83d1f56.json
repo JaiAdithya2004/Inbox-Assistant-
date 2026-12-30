@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "rules X-02",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 203,
+    "output_tokens": 8,
+    "ms": 10845,
+    "cached": false
+  },
+  "text": "{\"matches\": [1]}"
+}

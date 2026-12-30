@@ -2,7 +2,8 @@ import { z } from 'zod';
 import type { Llm } from './llm.ts';
 import { amountsIn } from './parse.ts';
 import { languageOf } from './extract.ts';
-import { domainOf, INCLUDED_USAGE_MONTHS, inr } from './rules.ts';
+import { includedUsageMonths } from './profile.ts';
+import { domainOf, inr } from './rules.ts';
 import type { Deal, Profile } from './types.ts';
 
 const CONFIRM_TO_AGENCY = 'Say you will share GST and payment details once the brand has confirmed the agency is acting for them.';
@@ -45,7 +46,7 @@ export function draftPoints(deal: Deal, profile: Profile): string[] {
     );
   }
   if (has('usage_rights')) {
-    points.push(`Say the quoted fee covers up to ${INCLUDED_USAGE_MONTHS} months of paid-ad usage; anything longer, perpetual or whitelisting is priced separately. Ask what duration they need.`);
+    points.push(`Say the quoted fee covers up to ${includedUsageMonths(profile)} months of paid-ad usage; anything longer, perpetual or whitelisting is priced separately. Ask what duration they need.`);
   }
   if (has('tight_timeline')) points.push('Say the timeline is very tight and ask whether the dates can move.');
   if (has('unverified_agency')) {
@@ -79,7 +80,7 @@ const LINES: Record<string, string> = {
 // Used when the model answers a Hinglish email in English. Points with no line here stay in English.
 const HINGLISH: Record<string, string> = {
   'Thank them and say you are interested.': 'Message ke liye thank you. Mujhe yeh collab karne mein interest hai.',
-  'Thank them and say you are interested in hearing more.': 'Message ke liye thank you. Main aur details jaanna chahti hoon.',
+  'Thank them and say you are interested in hearing more.': 'Message ke liye thank you. Mujhe aur details chahiye.',
   'Ask for the business name, website and advance payment terms.': 'Kya aap apna business name, website aur advance payment terms share kar sakte hain?',
   'Ask which deliverables they want.': 'Aapko kaun se deliverables chahiye?',
   'Ask for their budget.': 'Aapka budget kya hai?',

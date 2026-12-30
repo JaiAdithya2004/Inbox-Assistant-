@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "baseline H-06",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 645,
+    "output_tokens": 75,
+    "ms": 35071,
+    "cached": false
+  },
+  "text": "{\n  \"category\": \"deal_offer\",\n  \"next_step\": \"negotiate\",\n  \"flags\": [],\"brand\":\"Paperleaf\",\"fee\":null,\"currency\":\"INR\",\"payment_type\":\"cash\",\"usage_months\":2,\"reels\":0,\"stories\":2,\"same_deal_as\":[]\n}"
+}
