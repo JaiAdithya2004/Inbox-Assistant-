@@ -160,27 +160,8 @@ On the extra emails, a paid offer of Rs 1.6 lakh was read as free product and th
 
 - The scam and injection checks are English keyword patterns. A politely worded scam can get past them.
 - The sender's address is not verified.
-- Two campaigns from one brand in the same product category are merged.
 - Very long threads are cut off (4,096 tokens locally), and attachments are not read.
-- Only Instagram and YouTube deliverables, INR and USD.
-- A "buy followers" advert was labelled a scam instead of spam, and one "2 reels" request was recorded as shoutouts.
-- Drafts from a small model are stiff and need a read-through.
-- The Gemini path has never been run (no key). Run-to-run variation and draft tone were not measured.
 
-## Cost, time and scale
-
-Nothing was spent; the model runs locally.
-
-| Measured on CPU | Per call |
-|---|---|
-| Reading an email | about 42 s, about 200 input and 200 output tokens as reported by Ollama |
-| Drafting a reply (about 6 in 10 emails) | about 20 s |
-
-At 1,000 emails a day that is about 15 hours of continuous work, too much for one laptop.
-
-With a hosted model (estimate, not measured): 1,000 input and 250 output tokens to read, 300 and 100 to draft. At `gemini-3.5-flash-lite` paid prices when checked ($0.30 and $2.50 per million tokens, [pricing](https://ai.google.dev/gemini-api/docs/pricing)), that is about $0.0011 per email, or $1.10 a day. Real creators' mail should be on the paid tier, since Google may use free-tier content.
-
-It would also need a queue with parallel calls and retries, processing of new mail only, stored deals, and drafting only when the creator opens a deal.
 
 ## With another week
 
