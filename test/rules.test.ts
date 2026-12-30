@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import test from 'node:test';
 import { money } from '../src/decide.ts';
-import { restrictionsForModel } from '../src/profile.ts';
+import { profileWarnings, restrictionsForModel } from '../src/profile.ts';
 import { draftPoints, draftProblem, template } from '../src/draft.ts';
 import { groundingProblem, toTerms } from '../src/extract.ts';
 import { buildDeals } from '../src/group.ts';
@@ -101,6 +101,12 @@ test('rules, exclusivity, rates and limits come from the profile', () => {
   assert.ok(!termFlags({ ...offer.terms, usage_perpetual: false, usage_whitelisting: false }, other).some((f) => f.code === 'usage_rights'));
   // This creator has no gambling rule, so a betting app is not declined on their behalf.
   assert.ok(!emailFlags(email('E-05'), blank, other, offer.terms).some((f) => f.code === 'content_rule'));
+});
+
+test('an assumed exchange rate or usage period is announced', () => {
+  assert.deepEqual(profileWarnings(profile), []);
+  const vague = { ...profile, currency_note: undefined, usage_rights_policy: 'Longer usage is extra.' };
+  assert.equal(profileWarnings(vague).length, 2);
 });
 
 test('competing phone brand is declined; earbuds are not', () => {

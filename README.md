@@ -74,7 +74,7 @@ Rates, exchange rate, included usage months, exclusivity, content rules, name an
 
 - Gambling and crypto rules, and exclusivity in a category the model already labels, are checked by code.
 - Any other rule or exclusivity is put to the model in a separate call per email. These checks are less reliable than the code ones (see the miss above).
-- The exchange rate and usage months are read from sentences in the profile ("1 USD = 90 INR", "6 months"). If they are worded differently, the code falls back to 84 and 3 without saying so.
+- The exchange rate and usage months are read from sentences in the profile ("1 USD = 90 INR", "6 months"). If they are worded differently, the code assumes 84 and 3 and prints a warning, also shown at the top of the summary.
 - Only Instagram and YouTube deliverables, and only INR and USD, are understood.
 
 Limits: the scam and injection checks are English keyword patterns and are easy to evade. A scam worded politely can get past them. The product and contact names in a draft still come from the model's reading of the email. The local model reads at most 4,096 tokens, so a very long thread is cut off without warning.

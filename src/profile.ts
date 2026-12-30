@@ -1,9 +1,22 @@
 // Everything that differs between creators is read from their profile here.
 import { Extraction, type Profile } from './types.ts';
 
-export const usdRate = (p: Profile) => Number(p.currency_note?.match(/1\s*USD\s*=\s*(?:INR\s*)?(\d+(?:\.\d+)?)/i)?.[1] ?? 84);
+const DEFAULT_USD_RATE = 84;
+const DEFAULT_USAGE_MONTHS = 3;
 
-export const includedUsageMonths = (p: Profile) => Number(p.usage_rights_policy.match(/(\d+)\s*months?/i)?.[1] ?? 3);
+const statedUsdRate = (p: Profile) => p.currency_note?.match(/1\s*USD\s*=\s*(?:INR\s*)?(\d+(?:\.\d+)?)/i)?.[1];
+const statedUsageMonths = (p: Profile) => p.usage_rights_policy.match(/(\d+)\s*months?/i)?.[1];
+
+export const usdRate = (p: Profile) => Number(statedUsdRate(p) ?? DEFAULT_USD_RATE);
+export const includedUsageMonths = (p: Profile) => Number(statedUsageMonths(p) ?? DEFAULT_USAGE_MONTHS);
+
+/** Says when a number had to be assumed, so it is never used silently. */
+export function profileWarnings(p: Profile): string[] {
+  const out: string[] = [];
+  if (!statedUsdRate(p)) out.push(`No exchange rate found in the profile's currency_note, so 1 USD = ${DEFAULT_USD_RATE} INR is assumed. Write it as "1 USD = 84 INR".`);
+  if (!statedUsageMonths(p)) out.push(`No number of months found in the profile's usage_rights_policy, so ${DEFAULT_USAGE_MONTHS} months of usage is assumed to be included. Write it as "3 months".`);
+  return out;
+}
 
 /** Topics that code can recognise by itself, without asking the model. */
 export const TOPICS = [

@@ -1,3 +1,4 @@
+import { profileWarnings } from './profile.ts';
 import { inr } from './rules.ts';
 import type { Deal, NextStep, Profile } from './types.ts';
 
@@ -20,6 +21,7 @@ export function summarise(deals: Deal[], profile: Profile): string {
   const no = deals.filter((d) => d.category === 'not_a_fit');
   const spam = deals.filter((d) => d.category === 'spam');
   const out = [`# Brand inbox for ${profile.name}, ${profile.today}`, ''];
+  for (const w of profileWarnings(profile)) out.push(`> **Check your profile:** ${w}`, '');
 
   const section = (title: string, list: Deal[], line: (d: Deal) => string) => {
     if (list.length) out.push(`## ${title}`, '', ...list.map((d) => `- ${line(d)}`), '');

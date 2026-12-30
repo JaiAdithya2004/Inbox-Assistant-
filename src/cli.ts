@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { createLlm } from './llm.ts';
+import { profileWarnings } from './profile.ts';
 import { loadInbox, loadProfile, processInbox } from './pipeline.ts';
 import { summarise } from './summary.ts';
 
@@ -17,6 +18,7 @@ const { values } = parseArgs({
 const llm = createLlm({ useCache: !values['no-cache'] });
 const profile = loadProfile(values.profile);
 const emails = loadInbox(values.inbox);
+for (const w of profileWarnings(profile)) console.error(`Warning: ${w}`);
 console.error(`Model: ${llm.name} (cached answers are reused)`);
 const { deals } = await processInbox(llm, emails, profile, { log: (s) => console.error(`  ${s}`) });
 
