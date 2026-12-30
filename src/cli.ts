@@ -1,10 +1,10 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { createLlm } from './llm.ts';
-import { profileWarnings } from './profile.ts';
+import { createLlm } from './model/llm.ts';
+import { profileWarnings } from './deals/profile.ts';
 import { loadInbox, loadProfile, processInbox } from './pipeline.ts';
-import { summarise } from './summary.ts';
+import { summarise } from './output/summary.ts';
 
 const { values } = parseArgs({
   options: {

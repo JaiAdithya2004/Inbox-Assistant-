@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
-import { writeDraft } from './draft.ts';
-import { readEmail } from './extract.ts';
-import { buildDeals } from './group.ts';
-import type { Llm } from './llm.ts';
+import { writeDraft } from './output/draft.ts';
+import { readEmail } from './model/extract.ts';
+import { buildDeals } from './deals/group.ts';
+import type { Llm } from './model/llm.ts';
 import { Email, Profile, type Deal, type ReadEmail } from './types.ts';
 
 export const loadJson = (path: string): unknown => JSON.parse(readFileSync(path, 'utf8'));

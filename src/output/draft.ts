@@ -1,10 +1,10 @@
 import { z } from 'zod';
-import type { Llm } from './llm.ts';
-import { amountsIn } from './parse.ts';
-import { languageOf } from './extract.ts';
-import { includedUsageMonths } from './profile.ts';
-import { domainOf, inr } from './rules.ts';
-import type { Deal, Profile } from './types.ts';
+import type { Llm } from '../model/llm.ts';
+import { amountsIn } from '../deals/parse.ts';
+import { languageOf } from '../model/extract.ts';
+import { includedUsageMonths } from '../deals/profile.ts';
+import { domainOf, inr } from '../deals/rules.ts';
+import type { Deal, Profile } from '../types.ts';
 
 const CHECK_FIRST = 'Thank them and say you need to check whether this fits your current commitments before going further.';
 const CONFIRM_TO_AGENCY = 'Say you will share GST and payment details once the brand has confirmed the agency is acting for them.';

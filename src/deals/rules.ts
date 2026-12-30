@@ -1,6 +1,6 @@
 import { daysBetween } from './parse.ts';
 import { categoryKey, includedUsageMonths, topicsFor, usdRate, type Restriction } from './profile.ts';
-import type { Email, Extraction, Flag, FlagCode, Profile, Terms } from './types.ts';
+import type { Email, Extraction, Flag, FlagCode, Profile, Terms } from '../types.ts';
 
 export const TIGHT_DAYS = 3;
 

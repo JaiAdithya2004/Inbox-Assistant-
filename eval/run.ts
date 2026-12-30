@@ -7,8 +7,8 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { z } from 'zod';
-import { SYSTEM, wrap } from '../src/extract.ts';
-import { createLlm, type Llm } from '../src/llm.ts';
+import { SYSTEM, wrap } from '../src/model/extract.ts';
+import { createLlm, type Llm } from '../src/model/llm.ts';
 import { loadInbox, loadJson, loadProfile, processInbox } from '../src/pipeline.ts';
 import { Email, type Profile } from '../src/types.ts';
 

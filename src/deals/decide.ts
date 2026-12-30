@@ -1,6 +1,6 @@
 import { usdRate } from './profile.ts';
 import { rateFloor, toInr } from './rules.ts';
-import type { Category, Flag, FlagCode, NextStep, Profile, ReadEmail, Terms } from './types.ts';
+import type { Category, Flag, FlagCode, NextStep, Profile, ReadEmail, Terms } from '../types.ts';
 
 const SCAM: FlagCode[] = ['prompt_injection', 'pay_to_join', 'credential_phishing'];
 

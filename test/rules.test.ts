@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import test from 'node:test';
-import { money } from '../src/decide.ts';
-import { profileWarnings, restrictionsForModel } from '../src/profile.ts';
-import { draftPoints, draftProblem, template } from '../src/draft.ts';
-import { groundingProblem, toTerms } from '../src/extract.ts';
-import { buildDeals } from '../src/group.ts';
-import { amountsIn, datesIn } from '../src/parse.ts';
+import { money } from '../src/deals/decide.ts';
+import { profileWarnings, restrictionsForModel } from '../src/deals/profile.ts';
+import { draftPoints, draftProblem, template } from '../src/output/draft.ts';
+import { groundingProblem, toTerms } from '../src/model/extract.ts';
+import { buildDeals } from '../src/deals/group.ts';
+import { amountsIn, datesIn } from '../src/deals/parse.ts';
 import { loadInbox, loadProfile } from '../src/pipeline.ts';
-import { emailFlags, termFlags } from '../src/rules.ts';
+import { emailFlags, termFlags } from '../src/deals/rules.ts';
 import type { Email, Extraction, ReadEmail } from '../src/types.ts';
 
 const data = join(import.meta.dirname, '..', 'data');

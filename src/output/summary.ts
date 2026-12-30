@@ -1,6 +1,6 @@
-import { profileWarnings } from './profile.ts';
-import { inr } from './rules.ts';
-import type { Deal, NextStep, Profile } from './types.ts';
+import { profileWarnings } from '../deals/profile.ts';
+import { inr } from '../deals/rules.ts';
+import type { Deal, NextStep, Profile } from '../types.ts';
 
 const VERB: Record<NextStep, string> = {
   accept: 'Accept', negotiate: 'Negotiate', ask_for_details: 'Ask for details',

@@ -1,7 +1,7 @@
 import { categorise, isScam, isSpam, money, nextStep } from './decide.ts';
 import { usdRate } from './profile.ts';
 import { domainOf, flag, inr, senderKind, termFlags, toInr } from './rules.ts';
-import type { Deal, Flag, Profile, ReadEmail, Terms } from './types.ts';
+import type { Deal, Flag, Profile, ReadEmail, Terms } from '../types.ts';
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 

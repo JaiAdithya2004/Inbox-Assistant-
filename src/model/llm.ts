@@ -20,7 +20,7 @@ export interface Llm {
 interface Target { provider: 'gemini' | 'ollama'; model: string }
 interface Reply { text: string; input_tokens: number; output_tokens: number }
 
-const CACHE = join(import.meta.dirname, '..', 'llm-cache');
+const CACHE = join(import.meta.dirname, '..', '..', 'llm-cache');
 
 async function post(url: string, headers: Record<string, string>, body: unknown): Promise<any> {
   for (let attempt = 0; ; attempt++) {

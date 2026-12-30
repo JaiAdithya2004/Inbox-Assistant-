@@ -1,5 +1,5 @@
 // Everything that differs between creators is read from their profile here.
-import { Extraction, type Profile } from './types.ts';
+import { Extraction, type Profile } from '../types.ts';
 
 const DEFAULT_USD_RATE = 84;
 const DEFAULT_USAGE_MONTHS = 3;

@@ -1,5 +1,5 @@
 {
-  "_note": "Unseen emails, written with their answers before any model output and before the rules. Rules are not to be tuned against these. Same creator profile. Limitation: the same author wrote these and the rules, so they are easier than real unseen mail.",
+  "_note": "Six extra emails for the same creator, drafted by the AI coding tool together with their answers, before the rules and before any model output. H-01 led to a fix after it was scored, so it no longer counts as unseen. The same author wrote these and the rules, so real mail will be harder.",
   "emails": [
     { "id": "H-01", "received_at": "2026-11-11 09:00", "from": "brand@zenvolt.in", "subject": "Power bank launch", "body": "Hi Riya, ZenVolt is launching a 20000mAh power bank. We'd like one dedicated YouTube video. Fee Rs 1.6 lakh, 2 months paid usage, to go live by 15 December." },
     { "id": "H-02", "received_at": "2026-11-11 10:00", "from": "team@coinrush.io", "subject": "Sponsored story", "body": "Hey! CoinRush is a new crypto exchange. We will pay USD 2,000 for 2 Instagram stories about our trading signals." },
