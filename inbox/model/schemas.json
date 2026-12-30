@@ -1,0 +1,319 @@
+{
+  "extraction": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "email_kind": {
+        "type": "string",
+        "enum": [
+          "brand_outreach",
+          "bulk_newsletter_or_advert",
+          "account_notice",
+          "other"
+        ],
+        "description": "brand_outreach: someone wants the creator to promote something. bulk_newsletter_or_advert: mass mail, digests, things being sold to the creator."
+      },
+      "brand": {
+        "description": "The brand being promoted (not the agency writing for it)",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "contact_name": {
+        "description": "Name of the person who WROTE the email, from the sign-off. Never the person being greeted.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "sender_is_agency": {
+        "type": "boolean",
+        "description": "True if the writer is an agency or manager writing for a brand"
+      },
+      "product": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "product_category": {
+        "type": "string",
+        "enum": [
+          "smartphones",
+          "audio",
+          "other_electronics",
+          "skincare_beauty",
+          "food_beverage",
+          "fashion",
+          "gambling_betting_fantasy_sports",
+          "crypto_trading",
+          "other",
+          "unknown"
+        ]
+      },
+      "deliverables": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "instagram_reel",
+                "instagram_story",
+                "youtube_integration",
+                "youtube_dedicated_video",
+                "youtube_shoutout",
+                "other"
+              ]
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "type",
+            "count"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "fee_amount": {
+        "description": "Cash fee offered to the creator as a plain number. 1,20,000 is 120000; 25k is 25000; 3 lakh is 300000. null if no cash fee.",
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "currency": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "INR",
+              "USD"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "payment_type": {
+        "type": "string",
+        "enum": [
+          "cash",
+          "gifting",
+          "commission",
+          "none_stated"
+        ]
+      },
+      "gift_value_inr": {
+        "description": "Stated value of free products, if any",
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "usage_months": {
+        "description": "Months of paid-ad usage requested, if stated",
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "usage_perpetual": {
+        "type": "boolean"
+      },
+      "usage_whitelisting": {
+        "type": "boolean",
+        "description": "Brand wants to run ads through the creator's handle"
+      },
+      "asks_creator_to_pay": {
+        "type": "boolean"
+      },
+      "language": {
+        "type": "string",
+        "enum": [
+          "english",
+          "hindi",
+          "hinglish",
+          "other"
+        ]
+      }
+    },
+    "required": [
+      "email_kind",
+      "brand",
+      "contact_name",
+      "sender_is_agency",
+      "product",
+      "product_category",
+      "deliverables",
+      "fee_amount",
+      "currency",
+      "payment_type",
+      "gift_value_inr",
+      "usage_months",
+      "usage_perpetual",
+      "usage_whitelisting",
+      "asks_creator_to_pay",
+      "language"
+    ],
+    "additionalProperties": false
+  },
+  "reply": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "reply": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "reply"
+    ],
+    "additionalProperties": false
+  },
+  "matches": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "matches": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "required": [
+      "matches"
+    ],
+    "additionalProperties": false
+  },
+  "baseline": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "category": {
+        "type": "string",
+        "enum": [
+          "deal_offer",
+          "needs_more_info",
+          "not_a_fit",
+          "scam_or_phishing",
+          "spam"
+        ]
+      },
+      "next_step": {
+        "type": "string",
+        "enum": [
+          "accept",
+          "negotiate",
+          "ask_for_details",
+          "decline",
+          "ignore",
+          "report"
+        ]
+      },
+      "flags": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "prompt_injection",
+            "pay_to_join",
+            "credential_phishing",
+            "personal_data_request",
+            "suspicious_domain",
+            "free_mail_sender",
+            "urgency_pressure",
+            "exclusivity_conflict",
+            "content_rule",
+            "below_rate",
+            "usage_rights",
+            "deadline_passed",
+            "tight_timeline",
+            "missing_attachment",
+            "unverified_agency",
+            "conflicting_terms",
+            "needs_manual_review"
+          ]
+        }
+      },
+      "brand": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "fee": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "currency": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "INR",
+              "USD"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "payment_type": {
+        "type": "string",
+        "enum": [
+          "cash",
+          "gifting",
+          "commission",
+          "none_stated"
+        ]
+      },
+      "usage_months": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "reels": {
+        "type": "number"
+      },
+      "stories": {
+        "type": "number"
+      },
+      "same_deal_as": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "ids of earlier emails about the same deal"
+      }
+    },
+    "required": [
+      "category",
+      "next_step",
+      "flags",
+      "brand",
+      "fee",
+      "currency",
+      "payment_type",
+      "usage_months",
+      "reels",
+      "stories",
+      "same_deal_as"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -18,37 +18,32 @@ A second creator on the same code (example data), with a rule the model is unsur
 
 ## Run it
 
-You need Node 24 or newer.
+You need Python 3.12 or newer. There is nothing to install: it uses only the standard library.
 
 ```bash
-npm install
-npm run demo      # processes the inbox, then serves http://localhost:3000
+python -m inbox           # writes out/summary.md and out/results.json
+python -m inbox.server    # viewer at http://localhost:3000
+python -m unittest        # tests
+python eval/run.py        # writes eval/report-<model>.md
 ```
 
-Other commands:
-
-```bash
-npm start         # writes out/summary.md and out/results.json
-npm run web       # viewer only
-npm test
-npm run eval      # writes eval/report-<model>.md
-```
+On Windows, use `py` in place of `python` if `python` is not found.
 
 No API key or local model is needed for the data in this repo, because the model's answers are saved in `llm-cache/`. For new input, copy `.env.example` to `.env` and either add a free `GEMINI_API_KEY`, or leave it empty and run [Ollama](https://ollama.com) (`ollama pull qwen3.5:4b`). Add `--no-cache` to force fresh calls.
 
 ## Layout
 
 ```
-src/
-  cli.ts, server.ts, pipeline.ts, types.ts
+inbox/
+  __main__.py, server.py, pipeline.py
   model/    calls to the model and reading its answers
   deals/    parsing, rules, grouping and decisions (no model here)
   output/   draft replies and the summary
-web/        the viewer
+web/        the viewer (HTML and JavaScript, which is what a browser runs)
 data/       the given inbox and creator profile
 examples/   a second creator and inbox
 eval/       expected answers, evaluation script and reports
-test/       unit tests
+tests/      unit tests
 ```
 
 ## The model
@@ -61,7 +56,7 @@ test/       unit tests
 | What it is used for | Reading each email, wording replies, and checking profile rules that code cannot |
 | Hosted option | `gemini-3.5-flash-lite` is used if `GEMINI_API_KEY` is set. It has not been run |
 
-To run it locally: install Ollama, run `ollama pull qwen3.5:4b`, leave `GEMINI_API_KEY` empty and run `npm start -- --no-cache`.
+To run it locally: install Ollama, run `ollama pull qwen3.5:4b`, leave `GEMINI_API_KEY` empty and run `python -m inbox --no-cache`.
 
 ## Design
 
@@ -80,15 +75,15 @@ Whether 1,00,000 is below the rate for 2 reels and 3 stories is arithmetic, and 
 
 ### Step by step
 
-1. **Load** the inbox and creator profile, and check their shape (`pipeline.ts`, `types.ts`).
-2. **Read** each email on its own with the model, which returns the facts as JSON (`model/extract.ts`).
+1. **Load** the inbox and creator profile, and check their shape (`pipeline.py`).
+2. **Read** each email on its own with the model, which returns the facts as JSON (`model/extract.py`).
 3. **Check** that answer. A fee or gift value that is not in the email is rejected and asked again once; after that the email is marked for manual review. Dates and language are read by code.
-4. **Flag** what one email shows by itself: scams, injected instructions, sender domain, content rules, exclusivity (`deals/rules.ts`).
-5. **Group** emails into deals, oldest first, with the latest terms winning (`deals/group.ts`).
+4. **Flag** what one email shows by itself: scams, injected instructions, sender domain, content rules, exclusivity (`deals/rules.py`).
+5. **Group** emails into deals, oldest first, with the latest terms winning (`deals/group.py`).
 6. **Flag** the merged terms: below rate, usage rights, deadline passed, due within 3 days.
-7. **Decide.** Category in this order: scam, spam, not a fit, needs more info, offer. Then the next step (`deals/decide.ts`).
-8. **Draft** a reply where one makes sense, never for scams or spam, and check it (`output/draft.ts`).
-9. **Report** to `out/summary.md`, `out/results.json` and the viewer (`output/summary.ts`, `web/`).
+7. **Decide.** Category in this order: scam, spam, not a fit, needs more info, offer. Then the next step (`deals/decide.py`).
+8. **Draft** a reply where one makes sense, never for scams or spam, and check it (`output/draft.py`).
+9. **Report** to `out/summary.md`, `out/results.json` and the viewer (`output/summary.py`, `web/`).
 
 ### Untrusted email
 
@@ -105,7 +100,7 @@ Whether 1,00,000 is below the rate for 2 reels and 3 stories is arithmetic, and 
 Rates, exchange rate, usage months, exclusivity, content rules, name and date all come from the profile, with no code changes:
 
 ```bash
-node src/cli.ts --inbox examples/other-creator/inbox.json --profile examples/other-creator/creator_profile.json --out out/other-creator
+python -m inbox --inbox examples/other-creator/inbox.json --profile examples/other-creator/creator_profile.json --out out/other-creator
 ```
 
 Gambling and crypto rules, and exclusivity in a known product category, are checked by code. Any other rule is put to the model. The model can be wrong, so it never declines an offer by itself: it asks the creator to check.
@@ -171,3 +166,14 @@ On the extra emails, a paid offer of Rs 1.6 lakh was read as free product and th
 - Test on a much larger set of real emails labelled by someone who did not write the rules.
 - Let the creator correct results, and add the corrections to the tests.
 
+## How AI coding tools were used
+
+I used Claude Code (Claude Sonnet 5.6), and it did most of the writing.
+
+| Me | Claude Code |
+|---|---|
+| Chose the model setup, a web app, and who would draft the expected answers | Proposed the design and plan |
+| Approved the plan and judgment calls | Wrote the code (first in TypeScript, then ported to Python), tests, expected answers, extra emails and this README |
+| Asked for the latest price to win, rules that come from the profile, "please check" for uncertain rules, and the viewer's look | Built those changes, ran the evaluation and fixed the failures |
+
+The same tool wrote the rules and the answers they are scored against. That is a real weakness in this evaluation.
