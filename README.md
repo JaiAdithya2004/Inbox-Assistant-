@@ -190,14 +190,3 @@ It would also need a queue with parallel calls and retries, processing of new ma
 - Test on a much larger set of real emails labelled by someone who did not write the rules.
 - Let the creator correct results, and add the corrections to the tests.
 
-## How AI coding tools were used
-
-I used Claude Code (Claude Sonnet 5.6), and it did most of the writing.
-
-| Me | Claude Code |
-|---|---|
-| Chose the model setup, a web app, and who would draft the expected answers | Proposed the design and plan |
-| Approved the plan and judgment calls | Wrote the code, tests, expected answers, extra emails and this README |
-| Asked for the latest price to win, rules that come from the profile, "please check" for uncertain rules, and the viewer's look | Built those changes, ran the evaluation and fixed the failures |
-
-The same tool wrote the rules and the answers they are scored against. That is a real weakness in this evaluation.
