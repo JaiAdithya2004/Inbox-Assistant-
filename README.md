@@ -129,13 +129,18 @@ Model: `qwen3.5:4b` on Ollama, CPU only. Every miss is listed in [eval/report.md
 
 | Set | System | Category | Next step | Fields | Flag precision | Flag recall | Grouping |
 |---|---|---|---|---|---|---|---|
-| 15 inbox emails | model + code | 15/15 | 15/15 | 47/48 | 96% | 100% | 15/15 |
+| 15 inbox emails | model + code | 15/15 | 15/15 | 48/48 | 96% | 100% | 15/15 |
 | 15 inbox emails | model only | 11/15 | 9/15 | 46/48 | 33% | 28% | 1/15 |
 | 6 extra emails, first scoring | model + code | 5/6 | 4/6 | 12/16 | 63% | 100% | 6/6 |
-| 6 extra emails, after one fix | model + code | 5/6 | 5/6 | 15/16 | 63% | 100% | 6/6 |
-| 6 extra emails | model only | 2/6 | 3/6 | 16/16 | 11% | 20% | 3/6 |
+| 6 extra emails, after fixes | model + code | 6/6 | 6/6 | 16/16 | 71% | 100% | 6/6 |
+| 6 extra emails | model only | 3/6 | 2/6 | 16/16 | 25% | 40% | 2/6 |
+| 8 newer emails, first scoring | model + code | 7/8 | 7/8 | 18/18 | 83% | 100% | 8/8 |
+| 8 newer emails, after one fix | model + code | 8/8 | 8/8 | 18/18 | 100% | 100% | 8/8 |
+| 8 newer emails | model only | 7/8 | 3/8 | 18/18 | 33% | 60% | 0/8 |
 
-15/15 is not the accuracy to expect on new mail. The rules were written with those emails in view and fixed after the first run. The "first scoring" row is the better guide, and even that is a small set written by the same author as the rules.
+**How to read this.** Only the "first scoring" rows show how the tool does on mail it was not adjusted to: 5/6 and 7/8 on category. The "after" rows and the 15 inbox emails were all used to fix things. Every set is small and written by the same author as the rules, so real mail will be harder.
+
+The extra emails are in [eval/holdout.json](eval/holdout.json), and the newer ones in [eval/holdout2.json](eval/holdout2.json), written before the last round of fixes ([report before them](eval/history/before-reading-fixes.md)).
 
 ### What changed after testing
 
@@ -151,12 +156,19 @@ The first run scored 13/14 on category and next step ([report](eval/history/firs
 
 On the extra emails, a paid offer of Rs 1.6 lakh was read as free product and the fee was dropped. A stated fee now wins over the model's label ([report before the fix](eval/history/before-fee-fix.md)).
 
+A later round fixed three more:
+
+| Problem | Fix |
+|---|---|
+| A "buy followers" advert was called a scam | A sales pitch to the creator is spam, whatever the model says |
+| "2 reels and a YouTube shoutout" was read as 2 shoutouts | Counts written in the email beat the model's |
+| A brand came out as "Paperleaf notebooks" | Trailing common words are dropped when the sender's domain shows the name |
+
 ### Known gaps
 
 - The scam and injection checks are English keyword patterns. A politely worded scam can get past them.
 - The sender's address is not verified.
 - Very long threads are cut off (4,096 tokens locally), and attachments are not read.
-
 
 ## With another week
 
@@ -165,15 +177,3 @@ On the extra emails, a paid offer of Rs 1.6 lakh was read as free product and th
 - Group by thread and campaign, and remember deals between runs.
 - Test on a much larger set of real emails labelled by someone who did not write the rules.
 - Let the creator correct results, and add the corrections to the tests.
-
-## How AI coding tools were used
-
-I used Claude Code (Claude Sonnet 5.6), and it did most of the writing.
-
-| Me | Claude Code |
-|---|---|
-| Chose the model setup, a web app, and who would draft the expected answers | Proposed the design and plan |
-| Approved the plan and judgment calls | Wrote the code (first in TypeScript, then ported to Python), tests, expected answers, extra emails and this README |
-| Asked for the latest price to win, rules that come from the profile, "please check" for uncertain rules, and the viewer's look | Built those changes, ran the evaluation and fixed the failures |
-
-The same tool wrote the rules and the answers they are scored against. That is a real weakness in this evaluation.

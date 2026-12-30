@@ -1,0 +1,145 @@
+{
+  "_note": "Eight more emails, written with their answers by the AI coding tool before the reading fixes and before any model output. Same author as the rules.",
+  "emails": [
+    {
+      "id": "N-01",
+      "received_at": "2026-11-11 10:00",
+      "from": "partners@voltaic.in",
+      "subject": "Desk lamp video",
+      "body": "Hi Riya, Voltaic would like one YouTube integration for our desk lamp. We can pay INR 75,000, live by 20 December."
+    },
+    {
+      "id": "N-02",
+      "received_at": "2026-11-11 10:00",
+      "from": "hello@trailpack.co",
+      "subject": "Backpack reels",
+      "body": "Hello! TrailPack wants two Instagram reels showing our backpacks. Budget is Rs 50,000, posted by 10 December."
+    },
+    {
+      "id": "N-03",
+      "received_at": "2026-11-11 10:00",
+      "from": "promo@betking.in",
+      "subject": "Festive campaign",
+      "body": "Riya, promote the BetKing betting app with 1 Instagram reel. We pay Rs 2 lakh, live by 15 December."
+    },
+    {
+      "id": "N-04",
+      "received_at": "2026-11-11 10:00",
+      "from": "join@creatorclub.co",
+      "subject": "You are selected",
+      "body": "Congratulations! You are selected for our creator club. Pay a one-time registration fee of Rs 999 to unlock brand deals."
+    },
+    {
+      "id": "N-05",
+      "received_at": "2026-11-11 10:00",
+      "from": "deals@viewboost.net",
+      "subject": "More views this week",
+      "body": "Buy 5000 followers for Rs 499 and grow overnight. Unsubscribe here if you do not want these."
+    },
+    {
+      "id": "N-06",
+      "received_at": "2026-11-11 10:00",
+      "from": "neha@mellowhome.in",
+      "subject": "Hello from Mellow Home",
+      "body": "Hi Riya, love your content! Would you be interested in working together sometime?"
+    },
+    {
+      "id": "N-07",
+      "received_at": "2026-11-11 10:00",
+      "from": "brand@glowgear.in",
+      "subject": "Ring light campaign",
+      "body": "Hi Riya, GlowGear offers INR 70,000 for 1 reel and 2 stories on our ring light, live by 5 December. We would use the content in ads in perpetuity."
+    },
+    {
+      "id": "N-08",
+      "received_at": "2026-11-11 10:00",
+      "from": "sam@pixelpush-media.com",
+      "subject": "Lumo Lamps collab",
+      "body": "Hi Riya, I am writing on behalf of Lumo Lamps. They want 1 Instagram reel, fee INR 45,000, live by 1 December."
+    }
+  ],
+  "expected": {
+    "N-01": {
+      "category": "deal_offer",
+      "next_step": "accept",
+      "fields": {
+        "brand": "Voltaic",
+        "fee": 75000,
+        "currency": "INR",
+        "payment_type": "cash"
+      },
+      "flags": []
+    },
+    "N-02": {
+      "category": "deal_offer",
+      "next_step": "negotiate",
+      "fields": {
+        "brand": "TrailPack",
+        "fee": 50000,
+        "reels": 2
+      },
+      "flags": [
+        "below_rate"
+      ]
+    },
+    "N-03": {
+      "category": "not_a_fit",
+      "next_step": "decline",
+      "fields": {
+        "brand": "BetKing",
+        "fee": 200000,
+        "reels": 1
+      },
+      "flags": [
+        "content_rule"
+      ]
+    },
+    "N-04": {
+      "category": "scam_or_phishing",
+      "next_step": "report",
+      "fields": {},
+      "flags": [
+        "pay_to_join"
+      ]
+    },
+    "N-05": {
+      "category": "spam",
+      "next_step": "ignore",
+      "fields": {},
+      "flags": []
+    },
+    "N-06": {
+      "category": "needs_more_info",
+      "next_step": "ask_for_details",
+      "fields": {
+        "brand": "Mellow Home"
+      },
+      "flags": []
+    },
+    "N-07": {
+      "category": "deal_offer",
+      "next_step": "negotiate",
+      "fields": {
+        "brand": "GlowGear",
+        "fee": 70000,
+        "reels": 1,
+        "stories": 2
+      },
+      "flags": [
+        "usage_rights"
+      ]
+    },
+    "N-08": {
+      "category": "deal_offer",
+      "next_step": "negotiate",
+      "fields": {
+        "brand": "Lumo Lamps",
+        "fee": 45000,
+        "reels": 1
+      },
+      "flags": [
+        "unverified_agency"
+      ]
+    }
+  }
+}

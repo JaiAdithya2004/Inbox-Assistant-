@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "baseline N-02",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 434,
+    "output_tokens": 114,
+    "ms": 36571,
+    "cached": false
+  },
+  "text": "{\n  \"category\": \"deal_offer\",\n  \"next_step\": \"accept\",\n  \"flags\": [],\n  \"brand\": \"TrailPack\",\n  \"fee\": 50000,\n  \"currency\": \"INR\",\n  \"payment_type\": \"cash\",\n  \"usage_months\": 1,\n  \"reels\": 2,\n  \"stories\": 0,\n  \"same_deal_as\": [\"N-01\"]\n}"
+}

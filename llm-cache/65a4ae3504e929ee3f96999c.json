@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "extract N-04",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 178,
+    "output_tokens": 161,
+    "ms": 42819,
+    "cached": false
+  },
+  "text": "{\n  \"email_kind\": \"other\",\n  \"brand\": null,\n  \"contact_name\": null,\n  \"sender_is_agency\": false,\n  \"product\": null,\n  \"product_category\": \"other\",\n  \"deliverables\": [],\n  \"fee_amount\": 999,\n  \"currency\": \"INR\",\n  \"payment_type\": \"none_stated\",\"gift_value_inr\": null,\n  \"usage_months\": null,\n  \"usage_perpetual\": false,\n  \"usage_whitelisting\": false,\n  \"asks_creator_to_pay\": true,\n  \"language\": \"english\"\n}"
+}

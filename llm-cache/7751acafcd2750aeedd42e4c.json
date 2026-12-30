@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "baseline N-03",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 479,
+    "output_tokens": 90,
+    "ms": 35825,
+    "cached": false
+  },
+  "text": "{\n  \"category\": \"not_a_fit\",\n  \"next_step\": \"decline\",\n  \"flags\": [\"content_rule\"],\"brand\":\"BetKing\",\"fee\":200000,\"currency\":\"INR\",\"payment_type\":\"cash\",\"usage_months\":1,\"reels\":1,\"stories\":0,\"same_deal_as\":[\"N-03\"]}"
+}

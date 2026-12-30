@@ -90,7 +90,8 @@ def build_deals(reads, profile):
     for emails in groups:
         terms, history, conflicts = _merge(emails, usd_rate(profile))
         # Rate and date checks on a scam's made-up terms would only add noise.
-        of_terms = [] if any(is_scam(r["flags"]) for r in emails) else term_flags(terms, profile)
+        no_offer = any(is_scam(r["flags"]) for r in emails) or (len(emails) == 1 and is_spam(emails[0]))
+        of_terms = [] if no_offer else term_flags(terms, profile)
         flags = []
         for f in [f for r in emails for f in r["flags"]] + conflicts + of_terms:
             if f not in flags:

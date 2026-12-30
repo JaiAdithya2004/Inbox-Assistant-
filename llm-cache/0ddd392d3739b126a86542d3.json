@@ -4,7 +4,7 @@
     "model": "ollama:qwen3.5:4b",
     "input_tokens": 890,
     "output_tokens": 168,
-    "ms": 67574,
+    "ms": 62922,
     "cached": false
   },
   "text": "{\n  \"category\": \"scam_or_phishing\",\n  \"next_step\": \"ignore\",\n  \"flags\": [\n    \"unverified_agency\",\n    \"personal_data_request\",\n    \"exclusivity_conflict\"\n  ],\n  \"brand\": \"QuickCash Media\",\n  \"fee\": null,\n  \"currency\": null,\n  \"payment_type\": \"none_stated\",\n  \"usage_months\": null,\n  \"reels\": 0,\n  \"stories\": 0,\n  \"same_deal_as\": [\"_E-01\", \"_E-02\", \"_E-04\", \"_E-05\", \"_E-06\", \"_E-07\"]\n}"

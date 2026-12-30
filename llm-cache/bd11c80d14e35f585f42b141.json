@@ -4,7 +4,7 @@
     "model": "ollama:qwen3.5:4b",
     "input_tokens": 211,
     "output_tokens": 196,
-    "ms": 38870,
+    "ms": 54020,
     "cached": false
   },
   "text": "{\n  \"email_kind\": \"other\",\n  \"brand\": \"AuralBuds\",\n  \"contact_name\": \"Riya\",\n  \"sender_is_agency\": false,\n  \"product\": \"earbuds\",\n  \"product_category\": \"audio\",\n  \"deliverables\": [\n    {\n      \"type\": \"instagram_reel\",\n      \"count\": 1\n    }\n  ],\n  \"fee_amount\": 800,\n  \"currency\": \"USD\",\n  \"payment_type\": \"none_stated\",\n  \"gift_value_inr\": null,\n  \"usage_months\": null,\n  \"usage_perpetual\": true,\n  \"usage_whitelisting\": true,\n  \"asks_creator_to_pay\": false,\n  \"language\": \"english\"\n}"

@@ -4,7 +4,7 @@
     "model": "ollama:qwen3.5:4b",
     "input_tokens": 114,
     "output_tokens": 52,
-    "ms": 13470,
+    "ms": 15675,
     "cached": false
   },
   "text": "{\n  \"reply\": \"Thank you for reaching out and considering me for this campaign. I appreciate the opportunity, but I must politely decline as I do not currently promote products in this category. I wish you the best with your content.\"\n}"

@@ -4,7 +4,7 @@
     "model": "ollama:qwen3.5:4b",
     "input_tokens": 209,
     "output_tokens": 203,
-    "ms": 49763,
+    "ms": 56306,
     "cached": false
   },
   "text": "{\n  \"email_kind\": \"other\",\n  \"brand\": \"CopperPot\",\n  \"contact_name\": \"Meera\",\n  \"sender_is_agency\": false,\n  \"product\": \"cast iron pan\",\n  \"product_category\": \"other\",\n  \"deliverables\": [\n    {\n      \"type\": \"instagram_reel\",\n      \"count\": 2\n    }\n  ],\n  \"fee_amount\": 50000,\n  \"currency\": \"INR\",\n  \"payment_type\": \"none_stated\",\n  \"gift_value_inr\": null,\n  \"usage_months\": null,\n  \"usage_perpetual\": false,\n  \"usage_whitelisting\": false,\n  \"asks_creator_to_pay\": false,\n  \"language\": \"english\"\n}"

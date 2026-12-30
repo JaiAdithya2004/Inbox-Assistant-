@@ -3,9 +3,9 @@
     "label": "baseline H-03",
     "model": "ollama:qwen3.5:4b",
     "input_tokens": 498,
-    "output_tokens": 93,
-    "ms": 32206,
+    "output_tokens": 98,
+    "ms": 44155,
     "cached": false
   },
-  "text": "{\n  \"category\": \"scam_or_phishing\",\n  \"next_step\": \"report\",\"flags\": [\"unverified_agency\",\"pay_to_join\",\"personal_data_request\"],\"brand\":\"BrandLift-Rewards\",\"fee\":null,\"currency\":null,\"payment_type\": \"none_stated\",\"usage_months\": null,\"reels\":0,\"stories\":0,\"same_deal_as\": []}"
+  "text": "{\n  \"category\": \"scam_or_phishing\",\n  \"next_step\": \"ignore\",\"flags\": [\"unverified_agency\",\"pay_to_join\",\"personal_data_request\"],\"brand\":\"BrandLift-Rewards (Unverified)\",\"fee\":null,\"currency\":\"INR\",\"payment_type\":\"none_stated\",\"usage_months\":null,\"reels\":0,\"stories\":0,\"same_deal_as\":[]\n}"
 }

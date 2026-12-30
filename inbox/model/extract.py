@@ -36,6 +36,40 @@ def grounding_problem(extraction, email):
 def language_of(text):
     return "hinglish" if len(list(HINDI.finditer(text))) >= 2 else "english"
 
+NUMBER_WORDS = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
+COUNTED = {
+    "instagram_reel": r"(?:instagram\s+)?reels?",
+    "instagram_story": r"(?:instagram\s+)?(?:story|stories)",
+    "youtube_shoutout": r"(?:youtube\s+)?shout-?outs?",
+    "youtube_integration": r"(?:youtube\s+)?integrations?",
+    "youtube_dedicated_video": r"dedicated\s+(?:youtube\s+)?videos?",
+}
+
+
+def stated_deliverables(found, text):
+    """Where the email says how many ("2 reels"), use that number rather than the model's."""
+    if not found:
+        return found
+    counts = {}
+    for kind, words in COUNTED.items():
+        numbers = re.findall(rf"\b(\d{{1,2}}|{'|'.join(NUMBER_WORDS)})\s+{words}\b", text, FLAGS)
+        values = {NUMBER_WORDS.get(n.lower()) or int(n) for n in numbers}
+        if len(values) == 1:  # two different numbers: leave it to the model
+            counts[kind] = values.pop()
+    merged = [{"type": d["type"], "count": counts.get(d["type"], d["count"])} for d in found]
+    present = {d["type"] for d in found}
+    return merged + [{"type": kind, "count": n} for kind, n in counts.items() if kind not in present and n > 0]
+
+
+def brand_name(brand, sender):
+    """"Paperleaf notebooks" writing from paperleaf.in is the brand "Paperleaf"."""
+    words = (brand or "").split()
+    label = re.sub(r"[^a-z0-9]", "", sender.split("@")[-1].split(".")[0].lower())
+    for i in range(1, len(words)):
+        if re.sub(r"[^a-z0-9]", "", "".join(words[:i]).lower()) == label and all(w.islower() for w in words[i:]):
+            return " ".join(words[:i])
+    return brand
+
 
 def to_terms(extraction, email):
     x = extraction or {}
@@ -70,12 +104,12 @@ def to_terms(extraction, email):
         gift_value = worth_amount if worth_amount is not None else stated
 
     return {
-        "brand": x.get("brand"),
+        "brand": brand_name(x.get("brand"), email["from"]),
         "contact_name": x.get("contact_name"),
         "product": x.get("product"),
         "product_category": x.get("product_category", "unknown"),
         # "other" is the model filling a gap ("open to a collab?"), not a deliverable we can price.
-        "deliverables": [d for d in x.get("deliverables", []) if d["type"] != "other"],
+        "deliverables": stated_deliverables([d for d in x.get("deliverables", []) if d["type"] != "other"], text),
         "fee": None if gifting else fee,  # a product's value is not a fee
         "currency": currency,
         "payment_type": payment_type,

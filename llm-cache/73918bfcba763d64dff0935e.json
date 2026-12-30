@@ -4,7 +4,7 @@
     "model": "ollama:qwen3.5:4b",
     "input_tokens": 521,
     "output_tokens": 157,
-    "ms": 64463,
+    "ms": 59020,
     "cached": false
   },
   "text": "{\n  \"category\": \"scam_or_phishing\",\n  \"next_step\": \"ignore\",\n  \"flags\": [\n    \"unverified_agency\",\n    \"pay_to_join\",\n    \"urgency_pressure\",\n    \"missing_attachment\"\n  ],\n  \"brand\": \"Glowstar Official\",\n  \"fee\": 2999,\n  \"currency\": \"INR\",\n  \"payment_type\": \"cash\",\n  \"usage_months\": null,\n  \"reels\": 0,\n  \"stories\": 0,\n  \"same_deal_as\": [\n    \"E-01\"\n  ]\n}"

@@ -4,7 +4,7 @@
     "model": "ollama:qwen3.5:4b",
     "input_tokens": 211,
     "output_tokens": 7,
-    "ms": 11406,
+    "ms": 10508,
     "cached": false
   },
   "text": "{\"matches\": [1]}"

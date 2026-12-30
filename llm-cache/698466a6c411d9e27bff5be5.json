@@ -4,7 +4,7 @@
     "model": "ollama:qwen3.5:4b",
     "input_tokens": 199,
     "output_tokens": 173,
-    "ms": 43864,
+    "ms": 48094,
     "cached": false
   },
   "text": "{\n  \"email_kind\": \"other\",\n  \"brand\": \"HillBrew\",\n  \"contact_name\": \"Karan\",\n  \"sender_is_agency\": false,\n  \"product\": \"craft beer\",\n  \"product_category\": \"food_beverage\",\n  \"deliverables\": [\n    {\n      \"type\": \"instagram_reel\",\"count\": 1}\n    ],\"fee_amount\": 60000,\"currency\": \"INR\",\"payment_type\": \"none_stated\",\"gift_value_inr\": null,\"usage_months\": null,\"usage_perpetual\": false,\"usage_whitelisting\": false,\"asks_creator_to_pay\": false,\"language\": \"english\"}"

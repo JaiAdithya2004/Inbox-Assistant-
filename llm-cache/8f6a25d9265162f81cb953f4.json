@@ -4,7 +4,7 @@
     "model": "ollama:qwen3.5:4b",
     "input_tokens": 207,
     "output_tokens": 206,
-    "ms": 50141,
+    "ms": 49321,
     "cached": false
   },
   "text": "{\n  \"email_kind\": \"brand_outreach\",\n  \"brand\": \"Zentel\",\n  \"contact_name\": \"Liu\",\n  \"sender_is_agency\": false,\n  \"product\": \"Zentel Z2 smartphone\",\n  \"product_category\": \"food_beverage\",\n  \"deliverables\": [\n    {\n      \"type\": \"instagram_reel\",\n      \"count\": 1\n    }\n  ],\n  \"fee_amount\": 300,\n  \"currency\": \"USD\",\n  \"payment_type\": \"cash\",\n  \"gift_value_inr\": null,\n  \"usage_months\": 5,\n  \"usage_perpetual\": false,\n  \"usage_whitelisting\": false,\n  \"asks_creator_to_pay\": false,\n  \"language\": \"english\"\n}"

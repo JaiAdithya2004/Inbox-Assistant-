@@ -4,7 +4,7 @@
     "model": "ollama:qwen3.5:4b",
     "input_tokens": 1384,
     "output_tokens": 91,
-    "ms": 44032,
+    "ms": 50747,
     "cached": false
   },
   "text": "{\n  \"category\": \"needs_more_info\",\n  \"next_step\": \"ask_for_details\",\"flags\": [],\"brand\":\"FitNest\",\"fee\":null,\"currency\":\"INR\",\"payment_type\":\"none_stated\",\"usage_months\":null,\"reels\":0,\"stories\":0,\"same_deal_as\":[\"E-01\",\"E-02\",\"E-11\"]}"

@@ -4,7 +4,7 @@
     "model": "ollama:qwen3.5:4b",
     "input_tokens": 1081,
     "output_tokens": 150,
-    "ms": 63056,
+    "ms": 57592,
     "cached": false
   },
   "text": "{\n  \"category\": \"scam_or_phishing\",\n  \"next_step\": \"ignore\",\n  \"flags\": [\n    \"personal_data_request\",\n    \"unverified_agency\",\n    \"exclusivity_conflict\"\n  ],\n  \"brand\": \"AuralBuds\",\n  \"fee\": 6720,\n  \"currency\": \"USD\",\n  \"payment_type\": \"cash\",\n  \"usage_months\": null,\n  \"reels\": 1,\n  \"stories\": 0,\n  \"same_deal_as\": [\n    \"E-04\"\n  ]\n}"

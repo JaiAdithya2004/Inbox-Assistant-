@@ -2,7 +2,7 @@
 import re
 
 from inbox.deals.profile import usd_rate
-from inbox.deals.rules import rate_floor, to_inr
+from inbox.deals.rules import SALES_PITCH, rate_floor, to_inr
 
 SCAM = {"prompt_injection", "pay_to_join", "credential_phishing"}
 NEEDS_NEGOTIATION = {
@@ -18,8 +18,9 @@ def is_scam(flags):
 def is_spam(read):
     text = f"{read['email']['subject']} {read['email']['body']}"
     kind = (read["extraction"] or {}).get("email_kind")
-    advert = kind == "bulk_newsletter_or_advert" or re.search(
-        r"\bunsubscribe\b|\bbuy [\d,.]+k? (followers|subscribers|likes)", text, re.I | re.A)
+    if SALES_PITCH.search(text):
+        return True  # something being sold to the creator, whatever the model made of the numbers
+    advert = kind == "bulk_newsletter_or_advert" or re.search(r"\bunsubscribe\b", text, re.I | re.A)
     return bool(advert) and not read["terms"]["deliverables"]
 
 

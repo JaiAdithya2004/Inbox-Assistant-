@@ -4,7 +4,7 @@
     "model": "ollama:qwen3.5:4b",
     "input_tokens": 210,
     "output_tokens": 194,
-    "ms": 55545,
+    "ms": 53639,
     "cached": false
   },
   "text": "{\n  \"email_kind\": \"other\",\n  \"brand\": \"Dew Lab\",\n  \"contact_name\": \"Kavya\",\n  \"sender_is_agency\": false,\n  \"product\": null,\n  \"product_category\": \"other\",\n  \"deliverables\": [\n    {\n      \"type\": \"other\",\n      \"count\": 1\n    }\n  ],\n  \"fee_amount\": 100000,\n  \"currency\": \"INR\",\n  \"payment_type\": \"none_stated\",\"gift_value_inr\": null,\n  \"usage_months\": null,\n  \"usage_perpetual\": false,\n  \"usage_whitelisting\": false,\n  \"asks_creator_to_pay\": false,\n  \"language\": \"english\"\n}"

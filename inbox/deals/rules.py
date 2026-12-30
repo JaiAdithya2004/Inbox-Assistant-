@@ -28,6 +28,10 @@ PATTERNS = {
 }
 
 
+# Someone selling to the creator, such as "buy 10k followers".
+SALES_PITCH = _pattern(r"\bbuy [\d,.]+k? (followers|subscribers|likes)")
+
+
 def flag(code, reason):
     return {"code": code, "reason": reason}
 
@@ -73,7 +77,10 @@ def email_flags(email, extraction, profile, terms, matched=()):
 
     if PATTERNS["injection"].search(text):
         flags.append(flag("prompt_injection", "The email contains instructions aimed at an AI tool. They were not followed."))
-    if x.get("asks_creator_to_pay") or PATTERNS["pay_to_join"].search(text):
+    # The model reads "buy our followers" as a request to pay, so its word is not enough on a mass advert.
+    advert = x.get("email_kind") == "bulk_newsletter_or_advert" or SALES_PITCH.search(text)
+    model_says_pay = x.get("asks_creator_to_pay") and not advert
+    if model_says_pay or PATTERNS["pay_to_join"].search(text):
         flags.append(flag("pay_to_join", "Asks you to pay. You never pay to join programmes or campaigns."))
     if PATTERNS["credentials"].search(text):
         flags.append(flag("credential_phishing", 'Asks for a login, password or OTP, or to "verify" your account. Do not click or reply.'))

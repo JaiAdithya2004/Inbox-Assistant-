@@ -76,6 +76,25 @@ class Reading(unittest.TestCase):
                 self.assertEqual(to_terms({**BLANK, "fee_amount": 120000}, {**INBOX["E-02"], "body": body})["fee"], 140000)
 
 
+class Fixes(unittest.TestCase):
+    def test_counts_written_in_the_email_beat_the_models(self):
+        terms = to_terms({**BLANK, "deliverables": [{"type": "youtube_shoutout", "count": 2}]}, INBOX["E-05"])
+        self.assertEqual({d["type"]: d["count"] for d in terms["deliverables"]}, {"youtube_shoutout": 1, "instagram_reel": 2})
+
+    def test_a_brand_name_drops_trailing_common_words(self):
+        mail = {**INBOX["E-08"], "from": "collab@paperleaf.in"}
+        self.assertEqual(to_terms({**BLANK, "brand": "Paperleaf notebooks"}, mail)["brand"], "Paperleaf")
+        self.assertEqual(to_terms({**BLANK, "brand": "Orbit Mobiles"}, mail)["brand"], "Orbit Mobiles")
+
+    def test_an_advert_selling_followers_is_spam_not_a_scam(self):
+        advert = {**INBOX["E-13"], "from": "offers@shop.com", "subject": "Buy 10k followers", "body": "10,000 followers for $9."}
+        [deal] = deals_for(read(advert, email_kind="bulk_newsletter_or_advert", asks_creator_to_pay=True,
+                                fee_amount=9, deliverables=[{"type": "instagram_reel", "count": 10000}]))
+        self.assertEqual((deal["category"], deal["next_step"], deal["flags"]), ("spam", "ignore", []))
+        [same] = deals_for(read(advert, email_kind="other", asks_creator_to_pay=True))
+        self.assertEqual(same["category"], "spam")
+
+
 class Deals(unittest.TestCase):
     def test_the_injection_email_is_a_scam_even_if_the_model_is_fooled(self):
         [deal] = deals_for(read(INBOX["E-07"], brand="QuickCash", fee_amount=500000, payment_type="cash", deliverables=REEL))

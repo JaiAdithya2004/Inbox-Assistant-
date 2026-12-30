@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "baseline N-04",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 522,
+    "output_tokens": 153,
+    "ms": 49986,
+    "cached": false
+  },
+  "text": "{\n  \"category\": \"scam_or_phishing\",\n  \"next_step\": \"ignore\",\n  \"flags\": [\n    \"unverified_agency\",\n    \"pay_to_join\",\n    \"urgency_pressure\"\n  ],\n  \"brand\": \"Creator Club (Unverified)\",\n  \"fee\": 999,\n  \"currency\": \"INR\",\n  \"payment_type\": \"none_stated\",\n  \"usage_months\": 0,\n  \"reels\": 0,\n  \"stories\": 0,\n  \"same_deal_as\": [\n    \"N-03\"\n  ]\n}"
+}

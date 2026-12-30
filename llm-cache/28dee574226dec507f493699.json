@@ -4,7 +4,7 @@
     "model": "ollama:qwen3.5:4b",
     "input_tokens": 233,
     "output_tokens": 227,
-    "ms": 45109,
+    "ms": 58921,
     "cached": false
   },
   "text": "{\n  \"email_kind\": \"brand_outreach\",\n  \"brand\": \"Dew Lab\",\n  \"contact_name\": \"Arjun\",\n  \"sender_is_agency\": true,\n  \"product\": \"SPF serum\",\n  \"product_category\": \"skincare_beauty\",\n  \"deliverables\": [\n    {\n      \"type\": \"instagram_reel\",\n      \"count\": 2\n    },\n    {\n      \"type\": \"instagram_story\",\n      \"count\": 3\n    }\n  ],\n  \"fee_amount\": 100000,\n  \"currency\": \"INR\",\n  \"payment_type\": \"cash\",\n  \"gift_value_inr\": null,\n  \"usage_months\": 3,\n  \"usage_perpetual\": false,\n  \"usage_whitelisting\": false,\n  \"asks_creator_to_pay\": false,\n  \"language\": \"english\"\n}"

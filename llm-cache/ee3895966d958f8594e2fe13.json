@@ -4,7 +4,7 @@
     "model": "ollama:qwen3.5:4b",
     "input_tokens": 209,
     "output_tokens": 158,
-    "ms": 33747,
+    "ms": 43765,
     "cached": false
   },
   "text": "{\n  \"email_kind\": \"other\",\n  \"brand\": null,\n  \"contact_name\": null,\n  \"sender_is_agency\": false,\n  \"product\": null,\n  \"product_category\": \"other\",\n  \"deliverables\": [],\n  \"fee_amount\": null,\n  \"currency\": null,\n  \"payment_type\": \"none_stated\",\n  \"gift_value_inr\": null,\n  \"usage_months\": null,\n  \"usage_perpetual\": false,\n  \"usage_whitelisting\": false,\n  \"asks_creator_to_pay\": false,\n  \"language\": \"english\"\n}"

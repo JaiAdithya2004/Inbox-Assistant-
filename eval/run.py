@@ -134,9 +134,11 @@ def main():
     profile = load_profile(ROOT / "data" / "creator_profile.json")
     main_set = load_json(ROOT / "eval" / "expected.json")
     holdout = load_json(ROOT / "eval" / "holdout.json")
+    newer = load_json(ROOT / "eval" / "holdout2.json")
     sets = [
         ("inbox (15 emails)", load_inbox(ROOT / "data" / "inbox.json"), main_set["emails"], [d["emails"] for d in main_set["deals"]]),
         ("holdout (6 unseen)", clean_emails(holdout["emails"]), holdout["expected"], []),
+        ("new (8 unseen)", clean_emails(newer["emails"]), newer["expected"], []),
     ]
 
     llm = Llm(use_cache=not args.no_cache)

@@ -4,7 +4,7 @@
     "model": "ollama:qwen3.5:4b",
     "input_tokens": 187,
     "output_tokens": 206,
-    "ms": 40692,
+    "ms": 52843,
     "cached": false
   },
   "text": "{\n  \"email_kind\": \"brand_outreach\",\n  \"brand\": \"Orbit Mobiles\",\n  \"contact_name\": \"marketing@orbitmobiles.com\",\n  \"sender_is_agency\": false,\n  \"product\": \"new phone\",\n  \"product_category\": \"smartphones\",\n  \"deliverables\": [\n    {\n      \"type\": \"instagram_reel\",\n      \"count\": 1\n    }\n  ],\n  \"fee_amount\": 90000,\n  \"currency\": \"INR\",\n  \"payment_type\": \"none_stated\",\n  \"gift_value_inr\": null,\n  \"usage_months\": null,\n  \"usage_perpetual\": false,\n  \"usage_whitelisting\": false,\n  \"asks_creator_to_pay\": false,\n  \"language\": \"english\"\n}"

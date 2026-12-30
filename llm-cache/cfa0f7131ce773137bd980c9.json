@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "baseline N-01",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 390,
+    "output_tokens": 118,
+    "ms": 35939,
+    "cached": false
+  },
+  "text": "{\n  \"category\": \"deal_offer\",\n  \"next_step\": \"negotiate\",\"flags\": [\"exclusivity_conflict\"],\n  \"brand\": \"Voltaic\",\n  \"fee\": 75000,\n  \"currency\": \"INR\",\n  \"payment_type\": \"cash\",\n  \"usage_months\": 1,\n  \"reels\": 1,\n  \"stories\": 0,\n  \"same_deal_as\": [\"youtube_integration\"]\n}"
+}

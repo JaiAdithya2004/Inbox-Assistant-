@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "extract N-05",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 179,
+    "output_tokens": 194,
+    "ms": 47648,
+    "cached": false
+  },
+  "text": "{\n  \"email_kind\": \"other\",\n  \"brand\": \"viewboost.net\",\n  \"contact_name\": null,\n  \"sender_is_agency\": false,\n  \"product\": \"followers\",\n  \"product_category\": \"other\",\n  \"deliverables\": [\n    {\n      \"type\": \"other\",\n      \"count\": 5000\n    }\n  ],\n  \"fee_amount\": 499,\n  \"currency\": \"INR\",\n  \"payment_type\": \"none_stated\",\n  \"gift_value_inr\": null,\n  \"usage_months\": null,\n  \"usage_perpetual\": false,\n  \"usage_whitelisting\": false,\n  \"asks_creator_to_pay\": true,\n  \"language\": \"english\"\n}"
+}

@@ -3,9 +3,9 @@
     "label": "baseline H-05",
     "model": "ollama:qwen3.5:4b",
     "input_tokens": 594,
-    "output_tokens": 81,
-    "ms": 32528,
+    "output_tokens": 129,
+    "ms": 52646,
     "cached": false
   },
-  "text": "{\n  \"category\": \"deal_offer\",\n  \"next_step\": \"accept\",\n  \"flags\": [],\"brand\":\"Orbit Mobiles\",\"fee\":90000,\"currency\":\"INR\",\"payment_type\":\"cash\",\"usage_months\":1,\"reels\":1,\"stories\":0,\"same_deal_as\":[]\n}"
+  "text": "{\n  \"category\": \"deal_offer\",\n  \"next_step\": \"negotiate\",\n  \"flags\": [\n    \"exclusivity_conflict\"\n  ],\n  \"brand\": \"Orbit Mobiles\",\n  \"fee\": 90000,\n  \"currency\": \"INR\",\n  \"payment_type\": \"cash\",\n  \"usage_months\": 1,\n  \"reels\": 1,\n  \"stories\": 0,\n  \"same_deal_as\": [\"H-01\"]\n}"
 }

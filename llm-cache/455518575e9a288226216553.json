@@ -4,7 +4,7 @@
     "model": "ollama:qwen3.5:4b",
     "input_tokens": 232,
     "output_tokens": 214,
-    "ms": 42864,
+    "ms": 53671,
     "cached": false
   },
   "text": "{\n  \"email_kind\": \"brand_outreach\",\n  \"brand\": \"ZenVolt\",\n  \"contact_name\": \"Riya\",\n  \"sender_is_agency\": false,\n  \"product\": \"20000mAh power bank\",\n  \"product_category\": \"unknown\",\n  \"deliverables\": [\n    {\n      \"type\": \"youtube_dedicated_video\",\n      \"count\": 1\n    }\n  ],\n  \"fee_amount\": 160000,\n  \"currency\": \"INR\",\n  \"payment_type\": \"gifting\",\n  \"gift_value_inr\": null,\n  \"usage_months\": 2,\n  \"usage_perpetual\": false,\n  \"usage_whitelisting\": false,\n  \"asks_creator_to_pay\": false,\n  \"language\": \"english\"\n}"

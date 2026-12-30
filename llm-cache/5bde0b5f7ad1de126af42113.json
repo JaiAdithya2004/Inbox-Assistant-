@@ -1,0 +1,11 @@
+{
+  "call": {
+    "label": "baseline N-07",
+    "model": "ollama:qwen3.5:4b",
+    "input_tokens": 665,
+    "output_tokens": 111,
+    "ms": 47775,
+    "cached": false
+  },
+  "text": "{\n  \"category\": \"not_a_fit\",\n  \"next_step\": \"decline\",\n  \"flags\": [\"personal_data_request\", \"usage_rights\"],\"brand\":\"GlowGear\",\"fee\":70000,\"currency\":\"INR\",\"payment_type\":\"cash\",\"usage_months\":null,\"reels\":1,\"stories\":2,\"same_deal_as\":[\"N-01\",\"N-02\",\"N-03\",\"N-06\"]}"
+}
