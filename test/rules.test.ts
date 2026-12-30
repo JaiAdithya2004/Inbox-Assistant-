@@ -103,6 +103,15 @@ test('rules, exclusivity, rates and limits come from the profile', () => {
   assert.ok(!emailFlags(email('E-05'), blank, other, offer.terms).some((f) => f.code === 'content_rule'));
 });
 
+test('a conflict only the model sees is left to the creator, not declined', () => {
+  const offer = read(email('E-10'), { brand: 'AuralBuds', product_category: 'audio', fee_amount: 800, currency: 'USD', payment_type: 'cash', deliverables: [{ type: 'instagram_reel', count: 1 }] });
+  offer.flags = emailFlags(offer.email, offer.extraction, profile, offer.terms, [{ ask: 'No alcohol.', rule: 'No alcohol.' }]);
+  const [deal] = buildDeals([offer], profile);
+  assert.equal(deal!.category, 'deal_offer');
+  assert.equal(deal!.next_step, 'negotiate');
+  assert.ok(deal!.flags.some((f) => f.code === 'possible_conflict'));
+});
+
 test('an assumed exchange rate or usage period is announced', () => {
   assert.deepEqual(profileWarnings(profile), []);
   const vague = { ...profile, currency_note: undefined, usage_rights_policy: 'Longer usage is extra.' };

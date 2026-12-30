@@ -37,7 +37,7 @@ No code changes are needed. `examples/other-creator/` has a second creator (othe
 node src/cli.ts --inbox examples/other-creator/inbox.json --profile examples/other-creator/creator_profile.json --out out/other-creator
 ```
 
-Expected answers were decided before the model ran. **4 of 5 were right.** The miss: a phone brand's offer (X-05) was declined because the model said it fell under "No alcohol or tobacco brands". One email (X-04) also came out with no brand name.
+Expected answers were decided before the model ran. At first the tool declined whatever the model said broke a rule, and 4 of 5 were right: a phone offer (X-05) was declined as "alcohol or tobacco". A wrong decline loses paid work, so a conflict that only the model sees is now shown as "please check" and left to the creator. The cost is that the beer (X-02) and protein (X-03) offers are no longer declined either: they are flagged the same way. So on category and next step this run now matches the expected answers on 2 of 5 (X-01, X-04). X-04 also came out with no brand name.
 
 ## Design
 
@@ -73,7 +73,7 @@ Why split it this way:
 Rates, exchange rate, included usage months, exclusivity, content rules, name and date are all read from the profile. No email ID, brand or expected answer is in the processing code.
 
 - Gambling and crypto rules, and exclusivity in a category the model already labels, are checked by code.
-- Any other rule or exclusivity is put to the model in a separate call per email. These checks are less reliable than the code ones (see the miss above).
+- Any other rule or exclusivity is put to the model in a separate call per email. The model can be wrong here, so its answer never declines an offer by itself: it asks the creator to check.
 - The exchange rate and usage months are read from sentences in the profile ("1 USD = 90 INR", "6 months"). If they are worded differently, the code assumes 84 and 3 and prints a warning, also shown at the top of the summary.
 - Only Instagram and YouTube deliverables, and only INR and USD, are understood.
 
@@ -165,7 +165,7 @@ What else 1,000 a day needs:
 - Check sender authentication (SPF, DKIM, DMARC) and domain age instead of guessing from the domain's spelling.
 - A much larger test set of real, consented emails, labelled by someone who did not write the rules.
 - Let the creator correct a result in the web page and add each correction to the test set.
-- Give the profile explicit fields for the exchange rate and usage months, and make model-checked rules ask the creator to confirm instead of declining.
+- Give the profile explicit fields for the exchange rate and usage months, and test model-checked rules on many more cases.
 
 ## How AI coding tools were used
 

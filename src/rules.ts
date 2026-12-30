@@ -62,14 +62,17 @@ export function emailFlags(email: Email, x: Extraction | null, profile: Profile,
   let hits = topics.filter((t) => t.email.test(text));
   if (!hits.length) hits = topics.filter((t) => x?.product_category === t.category);
   for (const t of hits) flags.push(flag('content_rule', `${t.label}. Your rules exclude these.`));
-  for (const m of matched) if (m.rule) flags.push(flag('content_rule', `Falls under your rule: "${m.rule}"`));
+  // Only the model says so, and it can be wrong: ask the creator rather than turn down paid work.
+  for (const m of matched) {
+    const what = m.rule ? `your rule "${m.rule}"` : `your ${m.exclusivity!.brand} exclusivity (${m.exclusivity!.category})`;
+    flags.push(flag('possible_conflict', `Please check: this may conflict with ${what}.`));
+  }
 
   for (const ex of profile.current_exclusivity) {
     const key = categoryKey(ex.category);
     const sameCategory =
       (x !== null && x.product_category === key) ||
-      (key === 'smartphones' && PATTERNS.phones.test(text)) ||
-      matched.some((m) => m.exclusivity === ex);
+      (key === 'smartphones' && PATTERNS.phones.test(text));
     const isThatBrand = terms.brand?.toLowerCase().includes(ex.brand.toLowerCase()) ?? false;
     if (sameCategory && !isThatBrand && profile.today <= ex.until) {
       flags.push(flag('exclusivity_conflict', `Competes with your ${ex.brand} exclusivity (${ex.category}) until ${ex.until}.`));

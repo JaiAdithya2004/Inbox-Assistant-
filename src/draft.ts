@@ -6,6 +6,7 @@ import { includedUsageMonths } from './profile.ts';
 import { domainOf, inr } from './rules.ts';
 import type { Deal, Profile } from './types.ts';
 
+const CHECK_FIRST = 'Thank them and say you need to check whether this fits your current commitments before going further.';
 const CONFIRM_TO_AGENCY = 'Say you will share GST and payment details once the brand has confirmed the agency is acting for them.';
 const CONFIRM_TO_BRAND = 'Include this question, keeping "me" and "your": "Could you confirm that the agency which wrote to me is handling this campaign for you?" Then say you will share GST details after that.';
 
@@ -37,7 +38,8 @@ export function draftPoints(deal: Deal, profile: Profile): string[] {
     return points;
   }
 
-  points.push(deal.next_step === 'accept' ? 'Thank them and confirm you are happy to go ahead.' : 'Thank them and say you are interested.');
+  if (has('possible_conflict')) points.push(CHECK_FIRST);
+  else points.push(deal.next_step === 'accept' ? 'Thank them and confirm you are happy to go ahead.' : 'Thank them and say you are interested.');
   if (has('below_rate') && deal.floor_inr !== null) {
     points.push(
       terms.payment_type === 'gifting'
@@ -59,6 +61,7 @@ export function draftPoints(deal: Deal, profile: Profile): string[] {
 }
 
 const LINES: Record<string, string> = {
+  [CHECK_FIRST]: 'Thanks for reaching out. I need to check whether this fits my current commitments before going further.',
   'Say you have an existing category exclusivity, so you cannot take this on. Do not name the other brand.': 'I have an existing exclusivity in this category, so I cannot take this on.',
   'Say you do not promote this category.': 'I do not promote this category.',
   'Say the attachment did not arrive and ask them to resend it.': 'The attachment did not come through. Could you resend it?',

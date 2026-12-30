@@ -61,7 +61,7 @@ export type NextStep = 'accept' | 'negotiate' | 'ask_for_details' | 'decline' | 
 export type FlagCode =
   | 'prompt_injection' | 'pay_to_join' | 'credential_phishing' | 'personal_data_request'
   | 'suspicious_domain' | 'free_mail_sender' | 'urgency_pressure'
-  | 'exclusivity_conflict' | 'content_rule' | 'below_rate' | 'usage_rights'
+  | 'exclusivity_conflict' | 'content_rule' | 'possible_conflict' | 'below_rate' | 'usage_rights'
   | 'deadline_passed' | 'tight_timeline' | 'missing_attachment'
   | 'unverified_agency' | 'conflicting_terms' | 'needs_manual_review';
 

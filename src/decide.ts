@@ -32,7 +32,7 @@ export function nextStep(category: Category, terms: Terms, flags: Flag[]): NextS
     case 'not_a_fit': return 'decline';
     case 'needs_more_info': return 'ask_for_details';
     case 'deal_offer': {
-      const blockers: FlagCode[] = ['below_rate', 'usage_rights', 'tight_timeline', 'conflicting_terms', 'unverified_agency', 'free_mail_sender', 'suspicious_domain'];
+      const blockers: FlagCode[] = ['possible_conflict', 'below_rate', 'usage_rights', 'tight_timeline', 'conflicting_terms', 'unverified_agency', 'free_mail_sender', 'suspicious_domain'];
       return terms.payment_type !== 'cash' || flags.some((f) => blockers.includes(f.code)) ? 'negotiate' : 'accept';
     }
   }

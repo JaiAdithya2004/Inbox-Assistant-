@@ -33,8 +33,10 @@ export function summarise(deals: Deal[], profile: Profile): string {
   };
 
   section('Do not reply to these', danger, (d) => `**${d.contact_email}** (${ids(d)}): ${why(d)} Report and delete.`);
-  section('Needs you today', urgent, offer);
-  section('Other offers', live.filter((d) => !urgent.includes(d)), offer);
+  const unsure = live.filter((d) => has(d, 'possible_conflict'));
+  section('Check against your rules first', unsure, offer);
+  section('Needs you today', urgent.filter((d) => !unsure.includes(d)), offer);
+  section('Other offers', live.filter((d) => !urgent.includes(d) && !unsure.includes(d)), offer);
   section('Ask for details first', ask, (d) => `**${name(d)}** (${ids(d)}): ${why(d) || 'Key terms are missing.'}`);
   section('Decline', no, (d) => `**${name(d)}** (${ids(d)}): ${why(d)}`);
   section('Ignore', spam, (d) => `${d.contact_email} (${ids(d)})`);
