@@ -5,58 +5,90 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brand deal inbox</title>
 <style>
-  /* Same palette and type as the Thread web app. Fonts are local: the page loads nothing from outside. */
-  :root { --canvas: #fff; --soft: #f8f9fa; --card: #f5f5f5; --ink: #111; --body: #4b5563; --muted: #6b7280; --line: #e5e7eb; --success: #16a34a; --warning: #ca8a04; --error: #dc2626; }
+  /* Warm paper, serif headings, sage green with a few soft accents. The page loads nothing from outside. */
+  :root {
+    --paper: #faf9f5; --oat: #f0eee6; --white: #fff; --ink: #141413; --body: #3d3d3a; --muted: #6b6a63; --line: #e3e0d5;
+    --green: #4f6b3c; --green-soft: #e6ecdc; --clay: #b35434; --clay-soft: #f6e4db; --amber: #8a6210; --amber-soft: #f5ebd0;
+    --blue: #3f6690; --blue-soft: #e1eaf3;
+    --serif: "Tiempos Text", "Source Serif 4", Georgia, serif;
+    --sans: "Styrene B", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font: 14px/1.6 Inter, system-ui, sans-serif; background: var(--canvas); color: var(--body); display: flex; height: 100vh; overflow: hidden; }
-  aside { width: 260px; min-width: 260px; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
-  header { padding: 16px 18px 14px; border-bottom: 1px solid var(--line); }
-  h1 { font-size: 15px; font-weight: 600; color: var(--ink); }
-  #today, #stats { font-size: 12px; color: var(--muted); }
-  nav { overflow-y: auto; padding: 4px 8px 16px; }
-  nav h2, h3 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-  nav h2 { padding: 14px 10px 4px; }
-  nav button { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; border: 0; border-radius: 8px; background: none; color: var(--body); font: 500 13.5px Inter, system-ui, sans-serif; padding: 7px 10px; cursor: pointer; }
-  nav button span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  nav button small { color: var(--muted); font-size: 12px; white-space: nowrap; font-weight: 400; }
-  nav button:hover, nav button[aria-current="true"] { background: var(--card); color: var(--ink); }
+  body { font: 14.5px/1.6 var(--sans); background: var(--paper); color: var(--body); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  h1, h2.title, .stat b, .amount { font-family: var(--serif); color: var(--ink); }
+  header { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 18px 28px; background: var(--green); }
+  header h1 { font-size: 22px; font-weight: 600; color: var(--paper); }
+  #today { font-size: 13px; color: var(--green-soft); }
+  #stats { display: flex; flex-wrap: wrap; gap: 10px; }
+  .stat { background: var(--tone-soft); border-radius: 12px; padding: 8px 16px; min-width: 130px; }
+  .stat b { display: block; font-size: 20px; font-weight: 600; line-height: 1.3; }
+  .stat span { font-size: 12px; color: var(--tone); font-weight: 600; }
+  .layout { flex: 1; display: flex; min-height: 0; }
+  nav { width: 340px; min-width: 340px; overflow-y: auto; background: var(--oat); border-right: 1px solid var(--line); padding: 4px 14px 24px; }
+  nav h2 { display: flex; align-items: center; gap: 8px; font: 600 12.5px var(--sans); color: var(--tone); padding: 20px 4px 8px; }
+  nav h2::before { content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--tone); }
+  nav h2 small { margin-left: auto; font-size: 12px; color: var(--muted); font-weight: 400; }
+  nav button { display: block; width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; cursor: pointer; }
+  nav button:hover { border-color: var(--tone); }
+  nav button[aria-current="true"] { border-color: var(--tone); box-shadow: inset 4px 0 0 var(--tone); background: var(--tone-soft); }
+  .line { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .line > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .line strong { font-weight: 600; }
+  .amount { font-size: 14px; flex-shrink: 0; }
+  .sub { font-size: 12.5px; color: var(--muted); }
+  .deal_offer { --tone: var(--green); --tone-soft: var(--green-soft); }
+  .needs_more_info { --tone: var(--amber); --tone-soft: var(--amber-soft); }
+  .not_a_fit { --tone: var(--blue); --tone-soft: var(--blue-soft); }
+  .scam_or_phishing { --tone: var(--clay); --tone-soft: var(--clay-soft); }
+  .spam { --tone: var(--muted); --tone-soft: var(--white); }
   main { flex: 1; overflow-y: auto; min-width: 0; }
-  article { max-width: 720px; margin: 0 auto; padding: 40px 28px 64px; }
-  h2.title { font-size: 22px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); overflow-wrap: anywhere; }
-  .status { display: flex; align-items: center; gap: 8px; margin-top: 4px; color: var(--muted); font-size: 13px; }
-  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--muted)); }
-  .deal_offer { --dot: var(--success); } .needs_more_info, .not_a_fit { --dot: var(--warning); } .scam_or_phishing { --dot: var(--error); }
-  section { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 20px; }
-  section > h3 { margin-bottom: 10px; }
-  .warn { margin-top: 20px; border: 1px solid var(--error); border-radius: 8px; padding: 10px 14px; color: var(--error); }
+  article { max-width: 780px; margin: 0 auto; padding: 28px 28px 64px; display: flex; flex-direction: column; gap: 16px; }
+  .hero { background: var(--tone-soft); border-radius: 16px; padding: 20px 24px; }
+  h2.title { font-size: 28px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+  .status { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pill { font-size: 12.5px; font-weight: 600; padding: 3px 12px; border-radius: 99px; background: var(--white); color: var(--tone); }
+  .pill.solid { background: var(--tone); color: var(--white); }
+  section { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; }
+  h3 { font: 600 18px var(--serif); color: var(--ink); margin-bottom: 12px; }
+  .warn { border: 1px solid var(--clay); border-radius: 12px; padding: 12px 16px; color: var(--clay); background: var(--white); font-weight: 600; }
   ul { list-style: none; }
-  li + li { margin-top: 10px; }
-  li b { display: block; font-weight: 500; color: var(--ink); }
-  dl { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 6px 16px; }
+  li { border-left: 3px solid var(--mark, var(--amber)); padding-left: 14px; }
+  li.high { --mark: var(--clay); }
+  li + li { margin-top: 14px; }
+  li b { display: block; font-weight: 600; color: var(--ink); }
+  .money { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .money div { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; font-size: 12.5px; color: var(--muted); }
+  .money b { display: block; font: 600 24px var(--serif); color: var(--ink); }
+  .money .short b { color: var(--clay); }
+  .money .enough b { color: var(--green); }
+  dl { display: grid; grid-template-columns: 120px minmax(0, 1fr); }
+  dt, dd { padding: 7px 0; border-top: 1px solid var(--oat); }
   dt { color: var(--muted); } dd { color: var(--ink); overflow-wrap: anywhere; }
-  textarea, pre { width: 100%; font: inherit; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
-  textarea { min-height: 190px; resize: vertical; display: block; }
-  textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(17, 17, 17, .08); }
-  pre { background: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 8px; }
-  .actions { display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: 12px; color: var(--muted); }
-  .actions button { background: var(--ink); color: #fff; border: 0; border-radius: 8px; font: 500 13px Inter, system-ui, sans-serif; padding: 8px 18px; cursor: pointer; }
-  details + details { margin-top: 12px; }
-  summary { cursor: pointer; font-weight: 500; color: var(--ink); }
-  summary span { color: var(--muted); font-weight: 400; font-size: 12px; margin-left: 8px; }
-  button:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-  @media (max-width: 760px) { body { display: block; height: auto; overflow: auto; } aside { width: 100%; max-height: 45vh; border-right: 0; border-bottom: 1px solid var(--line); } article { padding: 24px 16px 48px; } }
+  textarea, pre { width: 100%; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  textarea { min-height: 200px; resize: vertical; display: block; }
+  textarea:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 8px; }
+  .actions { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+  .actions button { background: var(--green); color: var(--white); border: 0; border-radius: 10px; font: 600 13.5px var(--sans); padding: 9px 20px; cursor: pointer; }
+  details + details { margin-top: 12px; border-top: 1px solid var(--oat); padding-top: 12px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+  summary span { display: block; color: var(--muted); font-weight: 400; font-size: 12.5px; }
+  button:focus-visible, summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  @media (max-width: 800px) { body { height: auto; overflow: auto; } .layout { display: block; } nav { width: 100%; min-width: 0; max-height: 50vh; } header, article { padding-left: 16px; padding-right: 16px; } }
 </style>
 </head>
 <body>
-<aside>
-  <header>
+<header>
+  <div>
     <h1>Brand deal inbox</h1>
     <div id="today">Loading…</div>
-    <div id="stats"></div>
-  </header>
+  </div>
+  <div id="stats"></div>
+</header>
+<div class="layout">
   <nav id="list" aria-label="Deals"></nav>
-</aside>
-<main><article id="detail"></article></main>
+  <main><article id="detail"></article></main>
+</div>
 <script src="/app.js"></script>
 </body>
 </html>

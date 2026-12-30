@@ -12,6 +12,7 @@ const GROUPS = [
   ['scam_or_phishing', 'Scams: do not reply'],
   ['spam', 'Spam'],
 ];
+const HIGH_RISK = ['prompt_injection', 'pay_to_join', 'credential_phishing', 'personal_data_request', 'suspicious_domain', 'exclusivity_conflict', 'content_rule'];
 const words = (s) => s.replaceAll('_', ' ');
 const sentence = (s) => words(s).replace(/^./, (c) => c.toUpperCase());
 const inr = (n) => (n === null ? null : `INR ${n.toLocaleString('en-IN')}`);
@@ -30,18 +31,26 @@ function show(deal, emails) {
 
   const detail = document.getElementById('detail');
   detail.replaceChildren(
-    el('h2', { className: 'title', textContent: title(deal) }),
-    el('p', { className: `status ${deal.category}`, textContent: `${sentence(deal.category)} · Next step: ${words(deal.next_step)}` }),
+    el('div', { className: `hero ${deal.category}` },
+      el('h2', { className: 'title', textContent: title(deal) }),
+      el('div', { className: 'status' },
+        el('span', { className: 'pill', textContent: sentence(deal.category) }),
+        el('span', { className: 'pill solid', textContent: `Next step: ${words(deal.next_step)}` }))),
   );
   if (scam) detail.append(el('p', { className: 'warn', textContent: 'Likely a scam. Do not reply, pay, click or share anything. Report it in your mail app.' }));
   if (deal.flags.length) {
-    detail.append(section('Risks', el('ul', {}, ...deal.flags.map((f) => el('li', {}, el('b', { textContent: sentence(f.code) }), dated(f.reason))))));
+    detail.append(section('Risks', el('ul', {}, ...deal.flags.map((f) => el('li', { className: HIGH_RISK.includes(f.code) ? 'high' : '' }, el('b', { textContent: sentence(f.code) }), dated(f.reason))))));
   }
 
-  detail.append(section('Details', rows([
-    // A scam's "offer" is made up, so it is not compared with the creator's rate.
-    ['Offer', scam || deal.offer_inr === null ? null : `${inr(deal.offer_inr)}${t.currency === 'USD' ? ` (USD ${t.fee})` : ''}`],
-    ['Your rate', scam ? null : inr(deal.floor_inr)],
+  // A scam's "offer" is made up, so it is not compared with the creator's rate.
+  const money = [];
+  if (!scam && deal.offer_inr !== null) {
+    const tone = deal.floor_inr === null ? '' : deal.offer_inr < deal.floor_inr ? 'short' : 'enough';
+    money.push(el('div', { className: tone }, el('b', { textContent: inr(deal.offer_inr) }), t.currency === 'USD' ? `Offered (USD ${t.fee})` : 'Offered'));
+  }
+  if (!scam && deal.floor_inr !== null) money.push(el('div', {}, el('b', { textContent: inr(deal.floor_inr) }), 'Your rate'));
+
+  detail.append(section('Deal', el('div', { className: 'money' }, ...money), rows([
     ['Contact', deal.contact_email],
     ['Product', t.product],
     ['Deliverables', t.deliverables.map((d) => `${d.count} × ${words(d.type)}`).join(', ')],
@@ -61,7 +70,7 @@ function show(deal, emails) {
     detail.append(section('Draft reply', box, el('div', { className: 'actions' }, copy, 'Nothing is sent.')));
   }
 
-  detail.append(section(count(mail.length, 'email'), ...mail.map((e, i) =>
+  detail.append(section(mail.length === 1 ? 'Email' : `${mail.length} emails`, ...mail.map((e, i) =>
     el('details', { open: i === mail.length - 1 },
       el('summary', { textContent: e.subject }, el('span', { textContent: `${e.from} · ${e.received_at}` })),
       el('pre', { textContent: e.body })))));
@@ -69,9 +78,15 @@ function show(deal, emails) {
 }
 
 function stats(deals) {
-  const offers = deals.filter((d) => d.category === 'deal_offer');
-  const total = offers.reduce((sum, d) => sum + (d.offer_inr ?? 0), 0);
-  document.getElementById('stats').textContent = `${count(offers.length, 'offer')} · ${inr(total)}`;
+  const of = (category) => deals.filter((d) => d.category === category);
+  const offers = of('deal_offer');
+  const tiles = [
+    ['deal_offer', inr(offers.reduce((sum, d) => sum + (d.offer_inr ?? 0), 0)), count(offers.length, 'open offer')],
+    ['needs_more_info', of('needs_more_info').length, 'need details'],
+    ['scam_or_phishing', of('scam_or_phishing').length, 'scams to report'],
+  ];
+  document.getElementById('stats').replaceChildren(...tiles.map(([category, value, label]) =>
+    el('div', { className: `stat ${category}` }, el('b', { textContent: value }), el('span', { textContent: label }))));
 }
 
 async function load() {
@@ -87,11 +102,14 @@ async function load() {
   for (const [category, label] of GROUPS) {
     const items = deals.filter((d) => d.category === category);
     if (!items.length) continue;
-    list.append(el('h2', { textContent: label }));
+    list.append(el('h2', { className: category }, label, el('small', { textContent: items.length })));
     for (const d of items) {
-      const button = el('button', { type: 'button' },
-        el('span', { textContent: title(d) }),
-        el('small', { textContent: d.email_ids.length > 1 ? count(d.email_ids.length, 'email') : '' }));
+      const paid = category === 'deal_offer';
+      const amount = !paid ? '' : d.offer_inr === null ? 'Product only' : inr(d.offer_inr);
+      const sub = [sentence(d.next_step), d.terms.product, d.email_ids.length > 1 && count(d.email_ids.length, 'email')].filter(Boolean).join(' · ');
+      const button = el('button', { type: 'button', className: category },
+        el('div', { className: 'line' }, el('strong', { textContent: title(d) }), el('span', { className: 'amount', textContent: amount })),
+        el('div', { className: 'line sub' }, el('span', { textContent: sub })));
       button.dataset.id = d.id;
       button.onclick = () => show(d, emails);
       list.append(button);
